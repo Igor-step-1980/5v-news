@@ -21,7 +21,7 @@ class FVN_Mail {
 		add_action( 'rest_api_init', array( __CLASS__, 'rest' ) );
 		add_action( 'template_redirect', array( __CLASS__, 'links' ), 2 );
 		add_shortcode( 'fvn_subscribe', array( __CLASS__, 'form' ) );
-		add_action( 'wp_footer', array( __CLASS__, 'strip' ), 4 );
+		add_action( 'wp_footer', array( __CLASS__, 'strip' ), 0 );
 		add_action( 'wp_head', array( __CLASS__, 'hide_rows' ), 99 );
 		add_action( FVN::HOOK, array( __CLASS__, 'tick' ), 20 );
 		// Чекаут.
@@ -162,6 +162,8 @@ class FVN_Mail {
 			return;
 		}
 		echo self::form( array( 'src' => 'strip', 'strip' => 1 ) ); // phpcs:ignore
+		// Гарантовано ставимо смужку перед підвалом магазину, де б той не виводився.
+		echo '<script>(function(){function mv(){var s=document.querySelector(".fvn-sub.is-strip"),f=document.querySelector(".fvsf-ft");if(s&&f&&f.previousElementSibling!==s)f.parentNode.insertBefore(s,f);}mv();document.addEventListener("DOMContentLoaded",mv);})();</script>';
 	}
 
 	/** Прибрати з головної добірки окремих категорій (за замовчуванням «Монети»). */

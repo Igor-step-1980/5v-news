@@ -48,3 +48,6 @@
 .fvn-sub.is-strip~.fvsf-ft{margin-top:0!important}
 .fvn-sub.is-strip .fvn-sub-f input[type=email]{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18)}
 .fvn-sub.is-strip .fvn-sub-f input[type=email]::placeholder{color:#94a3b8}
+/* 1.1.4: липка панель «Додати в кошик» (Astra) не повинна закривати низ підвалу */
+body:has(.ast-sticky-add-to-cart.bottom) .fvsf-ft{padding-bottom:140px}
+@media (max-width:767px){body:has(.ast-sticky-add-to-cart.bottom) .fvsf-ft{padding-bottom:0}}
