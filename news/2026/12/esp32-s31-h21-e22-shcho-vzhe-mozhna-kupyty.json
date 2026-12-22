@@ -43,5 +43,6 @@
  ],
  "image_prompt": "Isometric 3D illustration of three small square microcontroller chips standing on a dark navy printed circuit board, each chip with glowing orange circuit traces flowing out of it, tiny antenna patterns on the board edge, subtle wireless signal waves rising above, clean studio lighting, depth of field",
  "image_alt": "Три нові мікроконтролери Espressif на друкованій платі",
- "status": "publish"
+ "status": "publish",
+ "image": "news/2026/12/esp32-s31-h21-e22-shcho-vzhe-mozhna-kupyty.webp"
 }
