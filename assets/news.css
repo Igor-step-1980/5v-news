@@ -35,3 +35,11 @@
 .fvn-sub-m.ok{color:#86efac}.fvn-sub-m.err{color:#fca5a5}
 .fvn-co label{font-size:14px;line-height:1.45}
 @media (max-width:767px){.fvn-sub{grid-template-columns:1fr;padding:18px}.fvn-sub-f{flex-direction:column}}
+.fvn-sub-t a{color:#fdba74;text-decoration:underline;white-space:nowrap}
+.fvn-sub.is-strip{max-width:1240px;margin:28px auto 0;padding:14px 20px;border-radius:14px;grid-template-columns:1.5fr 1fr;box-sizing:border-box;width:calc(100% - 32px)}
+.fvn-sub.is-strip .fvn-sub-t b{font-size:16px;margin-bottom:2px}
+.fvn-sub.is-strip .fvn-sub-t span{font-size:13px}
+.fvn-sub.is-strip .fvn-sub-f input[type=email]{padding:10px 12px;font-size:14px}
+.fvn-sub.is-strip .fvn-sub-f button{padding:10px 16px;font-size:14px}
+.fvn-sub.is-strip+.fvsf-ft{margin-top:16px}
+@media (max-width:767px){.fvn-sub.is-strip{grid-template-columns:1fr;gap:10px;padding:14px}.fvn-sub.is-strip .fvn-sub-f{flex-direction:row}.fvn-sub.is-strip .fvn-sub-f button{padding:10px 12px}}

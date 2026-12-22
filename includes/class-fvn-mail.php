@@ -21,6 +21,8 @@ class FVN_Mail {
 		add_action( 'rest_api_init', array( __CLASS__, 'rest' ) );
 		add_action( 'template_redirect', array( __CLASS__, 'links' ), 2 );
 		add_shortcode( 'fvn_subscribe', array( __CLASS__, 'form' ) );
+		add_action( 'wp_footer', array( __CLASS__, 'strip' ), 4 );
+		add_action( 'wp_head', array( __CLASS__, 'hide_rows' ), 99 );
 		add_action( FVN::HOOK, array( __CLASS__, 'tick' ), 20 );
 		// Чекаут.
 		add_action( 'woocommerce_review_order_before_submit', array( __CLASS__, 'checkout_box' ), 5 );
@@ -151,14 +153,50 @@ class FVN_Mail {
 		}
 	}
 
+	/** Тонка смужка підписки над підвалом на всіх сторінках магазину (крім кошика/оформлення/кабінету й самих новин, де є велика форма). */
+	public static function strip() {
+		if ( is_admin() || ( function_exists( 'is_checkout' ) && ( is_checkout() || is_cart() || is_account_page() ) ) ) {
+			return;
+		}
+		if ( is_category( FVN::cat_id() ) || ( is_singular( 'post' ) && get_post_meta( get_the_ID(), '_fvn_path', true ) ) ) {
+			return;
+		}
+		echo self::form( array( 'src' => 'strip', 'strip' => 1 ) ); // phpcs:ignore
+	}
+
+	/** Прибрати з головної добірки окремих категорій (за замовчуванням «Монети»). */
+	public static function hide_rows() {
+		if ( ! is_front_page() ) {
+			return;
+		}
+		$css = '';
+		foreach ( (array) apply_filters( 'fvn_home_hide_cats', array( 'Монети' ) ) as $name ) {
+			$t = get_term_by( 'name', $name, 'product_cat' );
+			if ( $t ) {
+				$l = get_term_link( $t );
+				if ( ! is_wp_error( $l ) ) {
+					$css .= '.fvsf-sec:has(a[href^="' . esc_url( $l ) . '"]){display:none!important}';
+				}
+			}
+		}
+		if ( $css ) {
+			echo '<style id="fvn-hide-rows">' . $css . '</style>'; // phpcs:ignore
+		}
+	}
+
 	/** Форма підписки (шорткод і автоматично під новинами). */
 	public static function form( $atts = array() ) {
-		$a  = shortcode_atts( array( 'src' => 'form', 'compact' => '' ), $atts );
+		$a  = shortcode_atts( array( 'src' => 'form', 'compact' => '', 'strip' => '' ), $atts );
+		$news = get_category_link( FVN::cat_id() );
 		$id = 'fvn-sub-' . wp_rand( 1000, 9999 );
 		ob_start();
 		?>
-<div class="fvn-sub<?php echo $a['compact'] ? ' is-compact' : ''; ?>" id="<?php echo esc_attr( $id ); ?>">
-	<div class="fvn-sub-t"><b>📬 Новини електроніки на пошту</b><span>Двічі на тиждень: головне зі світу чипів, модулів та інструментів + добірка новинок 5V. Без спаму, відписка в один клік.</span></div>
+<div class="fvn-sub<?php echo $a['compact'] ? ' is-compact' : ''; ?><?php echo $a['strip'] ? ' is-strip' : ''; ?>" id="<?php echo esc_attr( $id ); ?>">
+	<?php if ( $a['strip'] ) : ?>
+	<div class="fvn-sub-t"><b>📬 Новини електроніки — двічі на тиждень на пошту</b><span>Нові чипи, модулі, інструменти й новинки 5V. <a href="<?php echo esc_url( $news ); ?>">Подивитися, що ми пишемо →</a></span></div>
+	<?php else : ?>
+	<div class="fvn-sub-t"><b>📬 Новини електроніки на пошту</b><span>Двічі на тиждень: головне зі світу чипів, модулів та інструментів + добірка новинок 5V. Без спаму, відписка в один клік. <a href="<?php echo esc_url( $news ); ?>">Усі новини →</a></span></div>
+	<?php endif; ?>
 	<form class="fvn-sub-f" novalidate>
 		<input type="email" name="email" placeholder="ваш e-mail" required autocomplete="email" aria-label="E-mail">
 		<input type="text" name="website" tabindex="-1" autocomplete="off" class="fvn-hp" aria-hidden="true">
