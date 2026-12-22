@@ -51,3 +51,4 @@
 /* 1.1.4: липка панель «Додати в кошик» (Astra) не повинна закривати низ підвалу */
 body:has(.ast-sticky-add-to-cart.bottom) .fvsf-ft{padding-bottom:140px}
 @media (max-width:767px){body:has(.ast-sticky-add-to-cart.bottom) .fvsf-ft{padding-bottom:0}}
+.fvn-sub.is-compact{grid-column:1/-1;width:100%;box-sizing:border-box}

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: 5V Новини
  * Description: Розділ «Новини електроніки»: статті готуються щодня й кладуться в GitHub (Igor-step-1980/5v-news), плагін сам забирає їх, малює обкладинку через Gemini, додає товари магазину й публікує.
- * Version: 1.1.4
+ * Version: 1.1.5
  * Author: 5V
  * Requires PHP: 7.4
  * Text Domain: fv-news
@@ -10,7 +10,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'FVN_VER', '1.1.4' );
+define( 'FVN_VER', '1.1.5' );
 define( 'FVN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FVN_URL', plugin_dir_url( __FILE__ ) );
 

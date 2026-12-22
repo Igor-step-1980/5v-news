@@ -45,7 +45,7 @@ class FVN {
 		add_filter( 'the_content', array( __CLASS__, 'content' ), 20 );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'css' ) );
 		add_shortcode( 'fvn_latest', array( __CLASS__, 'latest' ) );
-		add_filter( 'get_the_archive_description', array( __CLASS__, 'cat_form' ), 30 );
+		add_action( 'loop_start', array( __CLASS__, 'cat_form' ) );
 		FVN_Mail::init();
 		if ( ! wp_next_scheduled( self::HOOK ) ) {
 			wp_schedule_event( time() + 60, 'fvn15', self::HOOK );
@@ -413,11 +413,14 @@ class FVN {
 		return $out . FVN_Mail::form( array( 'src' => 'article' ) );
 	}
 
-	public static function cat_form( $d ) {
-		if ( is_category( self::cat_id() ) && ! is_paged() ) {
-			return $d . FVN_Mail::form( array( 'src' => 'category', 'compact' => 1 ) );
+	/** Форма підписки над списком новин (не через опис рубрики — тема вирізає з нього поля форми). */
+	public static function cat_form( $q ) {
+		static $done = false;
+		if ( $done || ! $q->is_main_query() || ! is_category( self::cat_id() ) || is_paged() ) {
+			return;
 		}
-		return $d;
+		$done = true;
+		echo FVN_Mail::form( array( 'src' => 'category', 'compact' => 1 ) ); // phpcs:ignore
 	}
 
 	public static function css() {
