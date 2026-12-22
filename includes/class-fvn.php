@@ -47,6 +47,7 @@ class FVN {
 		add_shortcode( 'fvn_latest', array( __CLASS__, 'latest' ) );
 		add_action( 'loop_start', array( __CLASS__, 'cat_form' ) );
 		FVN_Mail::init();
+		add_filter( 'excerpt_length', function ( $n ) { return is_category( self::cat_id() ) ? 24 : $n; }, 99 );
 		if ( ! wp_next_scheduled( self::HOOK ) ) {
 			wp_schedule_event( time() + 60, 'fvn15', self::HOOK );
 		}
@@ -216,6 +217,7 @@ class FVN {
 		update_post_meta( $pid, '_fvn_sources', wp_json_encode( array_slice( (array) ( $a['sources'] ?? array() ), 0, 8 ), JSON_UNESCAPED_UNICODE ) );
 		update_post_meta( $pid, '_fvn_products', self::find_products( (array) ( $a['products'] ?? array() ) ) );
 		update_post_meta( $pid, '_fvn_img_prompt', sanitize_textarea_field( (string) ( $a['image_prompt'] ?? $a['title'] ) ) );
+		update_post_meta( $pid, '_fvn_img_file', sanitize_text_field( (string) ( $a['image'] ?? '' ) ) );
 		update_post_meta( $pid, '_fvn_img_alt', sanitize_text_field( (string) ( $a['image_alt'] ?? $a['title'] ) ) );
 		update_post_meta( $pid, '_fvn_publish_at', sanitize_text_field( (string) ( $a['publish_at'] ?? '' ) ) );
 		update_post_meta( $pid, '_fvn_want', ( 'draft' === ( $a['status'] ?? '' ) ) ? 'draft' : 'publish' );
@@ -307,8 +309,7 @@ class FVN {
 	public static function image( $pid ) {
 		$key = self::gemini_key();
 		if ( ! $key ) {
-			self::log( 'Немає ключа Gemini — обкладинку не створено', 'error' );
-			return false;
+			return self::image_from_repo( $pid );
 		}
 		$prompt = get_post_meta( $pid, '_fvn_img_prompt', true ) . "\n\nStyle: " . self::get( 'img_style' );
 		$models = array_unique( array( (string) self::get( 'img_model' ), 'gemini-2.5-flash-image', 'gemini-2.0-flash-preview-image-generation' ) );
@@ -344,7 +345,7 @@ class FVN {
 		}
 		if ( ! $data ) {
 			self::log( 'Gemini: ' . $err, 'error' );
-			return false;
+			return self::image_from_repo( $pid );
 		}
 		require_once ABSPATH . 'wp-admin/includes/file.php';
 		require_once ABSPATH . 'wp-admin/includes/media.php';
@@ -376,6 +377,32 @@ class FVN {
 		update_post_meta( $att, '_wp_attachment_image_alt', get_post_meta( $pid, '_fvn_img_alt', true ) );
 		set_post_thumbnail( $pid, $att );
 		self::log( 'Обкладинка: ' . get_the_title( $pid ) );
+		return true;
+	}
+
+	/** Запасна обкладинка: готовий файл із репозиторію (поле image у JSON статті). */
+	private static function image_from_repo( $pid ) {
+		$f = ltrim( (string) get_post_meta( $pid, '_fvn_img_file', true ), '/' );
+		if ( '' === $f || ! preg_match( '#^news/[\\w\\-/\\.]+\\.(webp|jpg|jpeg|png)$#i', $f ) ) {
+			return false;
+		}
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		require_once ABSPATH . 'wp-admin/includes/media.php';
+		require_once ABSPATH . 'wp-admin/includes/image.php';
+		$tmp = download_url( 'https://raw.githubusercontent.com/' . trim( (string) self::get( 'repo' ) ) . '/' . rawurlencode( (string) self::get( 'branch' ) ) . '/' . $f, 30 );
+		if ( is_wp_error( $tmp ) ) {
+			self::log( 'Обкладинка з GitHub: ' . $tmp->get_error_message(), 'error' );
+			return false;
+		}
+		$att = media_handle_sideload( array( 'name' => basename( $f ), 'tmp_name' => $tmp ), $pid, get_post_meta( $pid, '_fvn_img_alt', true ) );
+		if ( is_wp_error( $att ) ) {
+			@unlink( $tmp ); // phpcs:ignore
+			self::log( 'Медіа: ' . $att->get_error_message(), 'error' );
+			return false;
+		}
+		update_post_meta( $att, '_wp_attachment_image_alt', get_post_meta( $pid, '_fvn_img_alt', true ) );
+		set_post_thumbnail( $pid, $att );
+		self::log( 'Обкладинка (з репозиторію): ' . get_the_title( $pid ) );
 		return true;
 	}
 
@@ -421,6 +448,14 @@ class FVN {
 		}
 		$done = true;
 		echo FVN_Mail::form( array( 'src' => 'category', 'compact' => 1 ) ); // phpcs:ignore
+		// Власна сітка карток (тема не показує ні дату, ні анонс): перша новина — велика, решта — по три в ряд.
+		echo '<div class="fvn-grid">';
+		foreach ( (array) $q->posts as $i => $p ) {
+			$ex  = has_excerpt( $p ) ? get_the_excerpt( $p ) : wp_trim_words( wp_strip_all_tags( $p->post_content ), 26 );
+			$img = get_the_post_thumbnail( $p, 0 === $i ? 'large' : 'medium_large', array( 'loading' => 0 === $i ? 'eager' : 'lazy', 'alt' => get_the_title( $p ) ) );
+			echo '<a class="fvn-gc' . ( 0 === $i ? ' is-lead' : '' ) . '" href="' . esc_url( get_permalink( $p ) ) . '"><span class="fvn-gc-i">' . $img . '</span><span class="fvn-gc-b"><span class="fvn-gc-d">' . esc_html( get_the_date( 'j F Y', $p ) ) . '</span><b>' . esc_html( get_the_title( $p ) ) . '</b><span class="fvn-gc-e">' . esc_html( $ex ) . '</span><span class="fvn-gc-m">Читати →</span></span></a>'; // phpcs:ignore
+		}
+		echo '</div>';
 	}
 
 	public static function css() {
