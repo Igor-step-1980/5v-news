@@ -1,0 +1,21 @@
+name: Publish to 5v.com.ua
+on:
+  push:
+    branches: [main]
+    paths: ['news/**']
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Import new articles
+        run: |
+          for i in 1 2 3; do
+            curl -sS -m 150 -A "5v-news-actions" "https://5v.com.ua/wp-json/fv-news/v1/pull" && echo && break
+            sleep 20
+          done
+      - name: Run WordPress cron
+        run: curl -sS -m 90 -A "5v-news-actions" -o /dev/null -w "wp-cron HTTP %{http_code}\n" "https://5v.com.ua/wp-cron.php?doing_wp_cron" || true
