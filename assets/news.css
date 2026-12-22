@@ -1,0 +1,37 @@
+/* 5V Новини */
+.single-post .entry-content{font-size:17px;line-height:1.7;color:#1f2937}
+.single-post .entry-content h2{font-size:24px;margin:1.6em 0 .5em;line-height:1.3}
+.single-post .entry-content h3{font-size:19px;margin:1.3em 0 .4em}
+.single-post .entry-content blockquote{border-left:4px solid #ff6a00;background:#fff7f0;margin:1.2em 0;padding:12px 18px;border-radius:0 10px 10px 0;font-style:normal}
+.single-post .entry-content table{border-collapse:collapse;width:100%;font-size:15px;margin:1em 0}
+.single-post .entry-content th,.single-post .entry-content td{border:1px solid #e5e7eb;padding:8px 10px;text-align:left}
+.single-post .entry-content th{background:#f4f7fb}
+.single-post .post-thumb img,.single-post .ast-single-post-featured-section img{border-radius:14px}
+.fvn-box{background:#f0f7ff;border:1px solid #cfe1ff;border-radius:12px;padding:14px 18px;margin:1.2em 0}
+.fvn-box b:first-child{display:block;margin-bottom:4px;color:#0b1f3a}
+.fvn-prods{margin:2.2em 0 1em;padding-top:1.4em;border-top:1px solid #e5e7eb}
+.fvn-prods h2{font-size:21px!important;margin:0 0 14px!important}
+.fvn-src{margin:1.6em 0 0;padding:12px 16px;background:#f8fafc;border-radius:10px;font-size:14px;color:#4b5563}
+.fvn-src ul{margin:6px 0 0 18px}
+.fvn-src a{color:#1d4ed8}
+.fvn-latest{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fvn-card{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid #e5e7eb;border-radius:14px;overflow:hidden;text-decoration:none!important;color:#111827!important;transition:box-shadow .18s,transform .18s}
+.fvn-card:hover{box-shadow:0 10px 24px rgba(15,23,42,.1);transform:translateY(-2px)}
+.fvn-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.fvn-card .fvn-d{font-size:12px;color:#6b7280;padding:0 14px}
+.fvn-card b{font-size:15.5px;line-height:1.35;padding:0 14px 14px}
+.fvn-all{text-align:right;margin-top:8px}
+@media (max-width:767px){.fvn-latest{grid-template-columns:1fr}.single-post .entry-content{font-size:16px}}
+.fvn-sub{margin:2em 0 1em;padding:20px 22px;border-radius:16px;background:linear-gradient(135deg,#0b1f3a,#163a6b);color:#e2e8f0;display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:center}
+.fvn-sub.is-compact{margin:12px 0 20px}
+.fvn-sub-t b{display:block;font-size:19px;color:#fff;margin-bottom:4px}
+.fvn-sub-t span{font-size:14px;line-height:1.5;color:#cbd5e1}
+.fvn-sub-f{display:flex;gap:8px}
+.fvn-sub-f input[type=email]{flex:1;min-width:0;border:0;border-radius:10px;padding:12px 14px;font-size:15px;background:#fff;color:#111}
+.fvn-sub-f button{border:0;border-radius:10px;background:#ff6a00;color:#fff;font-weight:800;font-size:15px;padding:12px 18px;cursor:pointer;white-space:nowrap}
+.fvn-sub-f button:hover{background:#ff7d1f}
+.fvn-hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0}
+.fvn-sub-m{grid-column:1/-1;font-size:14px;min-height:0}
+.fvn-sub-m.ok{color:#86efac}.fvn-sub-m.err{color:#fca5a5}
+.fvn-co label{font-size:14px;line-height:1.45}
+@media (max-width:767px){.fvn-sub{grid-template-columns:1fr;padding:18px}.fvn-sub-f{flex-direction:column}}

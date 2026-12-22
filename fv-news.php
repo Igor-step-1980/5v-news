@@ -1,0 +1,29 @@
+<?php
+/**
+ * Plugin Name: 5V Новини
+ * Description: Розділ «Новини електроніки»: статті готуються щодня й кладуться в GitHub (Igor-step-1980/5v-news), плагін сам забирає їх, малює обкладинку через Gemini, додає товари магазину й публікує.
+ * Version: 1.1.0
+ * Author: 5V
+ * Requires PHP: 7.4
+ * Text Domain: fv-news
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+define( 'FVN_VER', '1.1.0' );
+define( 'FVN_DIR', plugin_dir_path( __FILE__ ) );
+define( 'FVN_URL', plugin_dir_url( __FILE__ ) );
+
+require_once FVN_DIR . 'includes/class-fvn.php';
+require_once FVN_DIR . 'includes/class-fvn-mail.php';
+
+// Оновлення плагіна з GitHub (Igor-step-1980/5v-news, гілка plugin) — кнопка «Оновити» в «Плагіни».
+if ( is_admin() || wp_doing_cron() ) {
+	require_once FVN_DIR . 'lib/puc/plugin-update-checker.php';
+	$fvn_upd = YahnisElsts\PluginUpdateChecker\v6\PucFactory::buildUpdateChecker( 'https://github.com/Igor-step-1980/5v-news/', __FILE__, 'fv-news' );
+	$fvn_upd->setBranch( 'plugin' ); // код плагіна — у гілці plugin; нова версія = новий Version у заголовку
+}
+
+add_action( 'plugins_loaded', array( 'FVN', 'init' ) );
+register_activation_hook( __FILE__, array( 'FVN', 'activate' ) );
+register_deactivation_hook( __FILE__, array( 'FVN', 'deactivate' ) );
