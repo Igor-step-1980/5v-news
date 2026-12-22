@@ -1,0 +1,47 @@
+{
+ "slug": "esp32-s31-h21-e22-shcho-vzhe-mozhna-kupyty",
+ "title": "ESP32-S31, H21 та E22: які нові чипи Espressif уже можна купити і для чого вони",
+ "seo_title": "ESP32-S31, H21, E22: що нового в Espressif | 5V",
+ "meta_desc": "Розбираємо нові RISC-V чипи Espressif: ESP32-S31 уже в серійному виробництві, H21 для батарейних датчиків, E22 з Wi-Fi 6E. Порівняння й поради майстрам.",
+ "focus_kw": "ESP32-S31",
+ "excerpt": "Три нові чипи Espressif на RISC-V: що вже продається, що лише анонсовано і під які проєкти кожен із них.",
+ "html": "<p>За 2026 рік Espressif показала одразу три нові чипи, і всі вони на RISC-V. Плутанина в назвах неминуча: S31, E22, H21 — що з цього вже можна покласти на макетну плату, а що поки лише анонс? Розкладаємо по поличках з погляду людини, яка збирає проєкти на ESP32.</p>\n\n<div class=\"fvn-box\"><b>Коротко</b>ESP32-S31 уже в серійному виробництві й продається. ESP32-H21 — оновлення H2 для батарейних датчиків Thread/Zigbee/BLE. ESP32-E22 — перший у Espressif чип із Wi-Fi 6E, задуманий як мережевий співпроцесор; поки що його показували лише на демоплатах.</div>\n\n<h2>ESP32-S31: «все в одному», і вже можна купити</h2>\n<p>Анонс відбувся наприкінці березня, а в липні Espressif повідомила про запуск масового виробництва. Це двоядерний RISC-V до 320 МГц із SIMD-інструкціями, тобто чип розрахований не лише на «зв'язок», а й на обробку звуку та простий інтерфейс користувача. У радіочастині — Wi-Fi 6, Bluetooth 5.4 та IEEE 802.15.4 (Thread/Zigbee), плюс Ethernet. Пам'ять: 512 КБ SRAM на кристалі та підтримка швидкої DDR PSRAM на 250 МГц. Виводів GPIO — до 60, є окремий енергоощадний співпроцесор на 40 МГц.</p>\n<p>Для майстра це означає одне: там, де раніше ставили ESP32 + окремий модуль Zigbee чи Ethernet-PHY на SPI, тепер вистачить одного чипа. Підтримка вже є в ESP-IDF, ESP-Matter і ESP-GMF, тож прошивки під «розумний дім» не доведеться писати з нуля.</p>\n\n<h2>ESP32-H21: для датчика, що живе від батарейки роками</h2>\n<p>H21 — еволюція відомого ESP32-H2. Головна новинка — вбудований DC-DC перетворювач, який зменшує струм в активному режимі й дає змогу працювати від нижчої напруги. Ядро одне, RISC-V на 96 МГц, 320 КБ SRAM і 128 КБ ROM, до 19 GPIO. Радіо — Bluetooth LE та 802.15.4, тобто Thread, Zigbee й Matter-пристрої. Wi-Fi тут немає, і це свідомий вибір: чип для датчиків дверей, температури, присутності, які місяцями працюють від CR2032 чи пари AAA.</p>\n\n<h2>ESP32-E22: Wi-Fi 6E і три діапазони</h2>\n<p>Найпотужніший із трійки — і найменш «готовий» для аматора. Двоядерний RISC-V на 500 МГц, триканальний Wi-Fi 6E (2,4 / 5 / 6 ГГц), класичний Bluetooth і BLE 5.4. За звітами з CES, на кристалі близько 1 МБ пам'яті, про зовнішню PSRAM не повідомлялося. Espressif позиціонує E22 як співпроцесор зв'язку: його ставлять поруч з основним процесором, щоб той отримав швидкий і менш завантажений діапазон 6 ГГц. На виставці показували тестову плату з двома антенами та двома USB-C, але серійної DevKit ще немає.</p>\n\n<h2>Порівняння в одній таблиці</h2>\n<table><thead><tr><th></th><th>ESP32-S31</th><th>ESP32-H21</th><th>ESP32-E22</th></tr></thead>\n<tbody>\n<tr><td>Ядро</td><td>2× RISC-V, 320 МГц</td><td>1× RISC-V, 96 МГц</td><td>2× RISC-V, 500 МГц</td></tr>\n<tr><td>Wi-Fi</td><td>Wi-Fi 6 (2,4 ГГц)</td><td>—</td><td>Wi-Fi 6E, 2,4/5/6 ГГц</td></tr>\n<tr><td>Bluetooth / 802.15.4</td><td>BT 5.4 + Thread/Zigbee</td><td>BLE + Thread/Zigbee</td><td>BT Classic + BLE 5.4</td></tr>\n<tr><td>Ethernet</td><td>так</td><td>—</td><td>—</td></tr>\n<tr><td>Статус</td><td>серійне виробництво</td><td>анонсовано, підтримка в інструментах</td><td>демоплати, без DevKit</td></tr>\n</tbody></table>\n\n<h2>Що робити зараз</h2>\n<ul>\n<li><strong>Збираєте шлюз або хаб «розумного дому»</strong> — дивіться на S31: Wi-Fi, Thread і Ethernet в одному корпусі спрощують плату й прошивку.</li>\n<li><strong>Робите батарейні датчики</strong> — поки H21 не з'явився в модулях, перевірений ESP32-H2 або ESP32-C6 закривають ті самі задачі.</li>\n<li><strong>Вчитеся або прототипуєте</strong> — класичні ESP32 та ESP32-S3 нікуди не зникають: бібліотеки, приклади й форуми для них найбагатші, а ціна плат мінімальна.</li>\n</ul>\n<p>Нові чипи зазвичай доходять до українських продавців у вигляді готових модулів і DevKit через кілька місяців після старту серійного виробництва. Якщо потрібна плата під конкретний проєкт — напишіть нам у Viber, підкажемо, що є в наявності зараз.</p>",
+ "tags": [
+  "ESP32",
+  "Espressif",
+  "RISC-V",
+  "Wi-Fi 6E",
+  "Thread",
+  "Matter"
+ ],
+ "sources": [
+  {
+   "title": "ESP32-S31 Now in Mass Production and Available for Purchase",
+   "url": "https://www.espressif.com/en/node/11063",
+   "site": "espressif.com"
+  },
+  {
+   "title": "Espressif Announces ESP32-H21 for Low Power Thread and Bluetooth LE Devices",
+   "url": "https://www.espressif.com/en/news/ESP32_H21",
+   "site": "espressif.com"
+  },
+  {
+   "title": "Espressif Introduces ESP32-E22, Its First Wi-Fi 6E Connectivity Co-Processor",
+   "url": "https://www.espressif.com/en/news/ESP32_E22_Announcement",
+   "site": "espressif.com"
+  },
+  {
+   "title": "Espressif showcases ESP32-E22 Wi-Fi 6E SoC and ESP32-H21 BLE MCU",
+   "url": "https://www.cnx-software.com/2026/01/07/espressif-systems-showcases-esp32-e22-wi-fi-6e-soc-and-esp32-h21-ble-mcu-for-battery-powered-devices/",
+   "site": "CNX Software"
+  }
+ ],
+ "products": [
+  "ESP32",
+  "ESP32-C3",
+  "ESP32-S3"
+ ],
+ "image_prompt": "Isometric 3D illustration of three small square microcontroller chips standing on a dark navy printed circuit board, each chip with glowing orange circuit traces flowing out of it, tiny antenna patterns on the board edge, subtle wireless signal waves rising above, clean studio lighting, depth of field",
+ "image_alt": "Три нові мікроконтролери Espressif на друкованій платі",
+ "status": "publish"
+}
