@@ -14,7 +14,7 @@ jobs:
       - name: Import new articles
         run: |
           for i in 1 2 3; do
-            curl -sS -m 150 -A "5v-news-actions" "https://5v.com.ua/wp-json/fv-news/v1/pull" && echo && break
+            curl -sS -m 150 -A "5v-news-actions" "https://5v.com.ua/wp-json/fv-news/v1/pull?t=$(date +%s)$i" && echo && break
             sleep 20
           done
       - name: Run WordPress cron
