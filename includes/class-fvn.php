@@ -289,11 +289,10 @@ class FVN {
 		}
 		// Ключ, уже збережений у Marketplace Sync.
 		if ( class_exists( 'MS_Settings' ) ) {
-			foreach ( array( 'gemini_key', 'gemini_api_key', 'ai_key', 'gemini' ) as $name ) {
-				$v = (string) MS_Settings::get( $name );
-				if ( 0 === strpos( $v, 'AIza' ) ) {
-					return $v;
-				}
+			// Marketplace Sync зберігає ключ у налаштуванні gemini_key (формат ключа може бути різним).
+			$v = preg_replace( '/[^A-Za-z0-9_.\-]/', '', (string) MS_Settings::get( 'gemini_key' ) );
+			if ( strlen( $v ) >= 20 ) {
+				return $v;
 			}
 		}
 		global $wpdb;
