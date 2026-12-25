@@ -1,0 +1,63 @@
+{
+ "slug": "meshtastic-2-8-4-alpha-what-changes",
+ "date": "2026-12-25",
+ "image": "2026/12/meshtastic-2-8-4-alpha-what-changes.webp",
+ "products": [
+  "heltec-v3",
+  "t1000e",
+  "rak4631"
+ ],
+ "guides": [
+  "mesh-flash",
+  "mesh-settings"
+ ],
+ "sources": [
+  {
+   "title": "Meshtastic firmware releases",
+   "url": "https://github.com/meshtastic/firmware/releases",
+   "site": "GitHub"
+  },
+  {
+   "title": "Meshtastic Firmware 2.8.4",
+   "url": "https://freedom.tech/posts/2026-12-24-meshtastic-firmware-2-8-4/",
+   "site": "freedom.tech"
+  },
+  {
+   "title": "Meshtastic 2.8 is in alpha: why most people should stay on 2.7.26",
+   "url": "https://technicalprepper.com/posts/meshtastic-2-8-should-you-wait/",
+   "site": "TechnicalPrepper"
+  }
+ ],
+ "i18n": {
+  "uk": {
+   "title": "Meshtastic 2.8.4: що зміниться у вашій мережі і чому з оновленням варто зачекати",
+   "desc": "24 грудня вийшла чергова альфа гілки 2.8. Номери нод тепер походять від ключа, а координати вимкнено. Розбираємо, кого це зачепить.",
+   "alt": "Дві LoRa-ноди з новими номерами на схемі мережі",
+   "html": "<p>Напередодні Різдва розробники Meshtastic виклали збірку 2.8.4. У неї досі позначка Alpha, і це не формальність: гілка змінює речі, на яких тримається вже зібрана мережа. Якщо у вас дві ноди в родині, новина стосується вас так само, як і великих міських спільнот.</p>\n<h2>Ваша нода отримає новий номер</h2>\n<p>Раніше номер обчислювався з апаратної адреси плати. У 2.8 він походить від відкритого ключа. Захист від підробки кращий, але для всіх знайомих після оновлення ви станете незнайомцем. Обране, шлюзи та панелі, де записано старий номер, доведеться поправити вручну.</p>\n<h2>Координати й телеметрія мовчать, доки не дозволите</h2>\n<p>Це, мабуть, найкраща зміна для України. Позиція і службові дані типово вимкнені, а на каналі із загальновідомим ключем точні координати передати взагалі не вийде. Хто хоче бачити рідних на карті, вмикає їх на приватному каналі.</p>\n<h2>Що ще всередині</h2>\n<ul><li>Пакети можна підписувати, щоб отримувач бачив, хто їх справді надіслав. Типово режим сумісний, без примусу</li><li>Довгі імена скорочено до 25 байтів: кирилицею це дванадцять літер</li><li>З’явилися вузькі пресети для окремих діапазонів</li><li>Перероблено базу нод і керування трафіком</li></ul>\n<h2>Чи розуміють одна одну 2.7 і 2.8</h2>\n<p>Загалом так: ноди на 2.7 просто не підписують пакетів. Проблемною була збірка 2.8.0, яку розробники відкликали, її підписи не сходяться з наступними. Якщо вона у вас стоїть, оновіться обов’язково.</p>\n<h2>Наш висновок</h2>\n<p>Ретранслятор на даху й ноди рідних лишайте на стабільній гілці 2.7. Перехід міняє формат сховища, тож частину налаштувань, можливо, доведеться вводити знову, а лізти по них узимку на дах не хочеться. Кортить спробувати, візьміть запасну плату й спершу збережіть конфігурацію у файл.</p>"
+  },
+  "ru": {
+   "title": "Вышла Meshtastic 2.8.4: новые номера нод, скрытые координаты и причина не спешить",
+   "desc": "Альфа-версия 2.8.4 появилась 24 декабря. Рассказываем, что сломается в привычной сети после обновления, а что станет безопаснее.",
+   "alt": "Две LoRa-ноды с новыми номерами на схеме сети",
+   "html": "<p>Обновить или подождать? После выхода Meshtastic 2.8.4 этот вопрос задают в каждом чате. Короткий ответ: на рабочих нодах подождать. Длинный ответ ниже, потому что хорошего в новой ветке много.</p>\n<h2>Три вещи, которые вы заметите сразу</h2>\n<p><strong>Номер ноды.</strong> Теперь он вычисляется из открытого ключа, а не из адреса платы. Для остальных участников вы появитесь заново, старую запись придётся удалить.</p>\n<p><strong>Тишина на карте.</strong> Координаты и телеметрия по умолчанию отключены. На открытом канале точную позицию передать нельзя совсем, только на своём.</p>\n<p><strong>Короткое имя.</strong> Длинное имя ограничено 25 байтами, русскими буквами это двенадцать знаков. «Ретранслятор на школе» уже не влезет.</p>\n<h2>Чего не видно, но важно</h2>\n<p>Пакеты научились подписывать: получатель сможет убедиться, что сообщение действительно от вас. Обязательной проверка не стала, режим по умолчанию совместим со старыми нодами, поэтому 2.7 и 2.8 в одной сети уживаются. Исключение составляет сборка 2.8.0: её отозвали из-за ошибки в подписях.</p>\n<h2>Кому обновляться</h2>\n<table><thead><tr><th>Ситуация</th><th>Совет</th></tr></thead><tbody><tr><td>Нода на крыше</td><td>Оставить 2.7</td></tr><tr><td>Ноды родных</td><td>Оставить 2.7</td></tr><tr><td>Стоит 2.8.0</td><td>Обновить сейчас</td></tr><tr><td>Запасная плата на столе</td><td>Пробовать</td></tr></tbody></table>\n<p>Перед экспериментом выгрузите настройки в файл. Формат хранилища изменился, и если плата начнёт перезагружаться по кругу, разработчики советуют полное стирание и чистую установку.</p>"
+  },
+  "en": {
+   "title": "Meshtastic 2.8.4 alpha: new node numbers, private by default",
+   "desc": "Released on 24 December and still marked alpha. What the 2.8 branch changes for an existing mesh and which nodes should stay on 2.7.",
+   "alt": "Two LoRa nodes with new numbers on a network diagram",
+   "html": "<p>Meshtastic 2.8.4 landed on 24 December with an Alpha label that deserves to be taken literally. The branch rewrites how nodes identify themselves, and a mesh that already works will notice.</p>\n<h2>Identity moves from hardware to key</h2>\n<p>Node numbers used to come from the board’s hardware address. They are now derived from its public key. Impersonation becomes harder, but after the update your friends see a stranger. Favourites, MQTT topics and dashboards that store the old number need editing.</p>\n<h2>Sharing is now a decision</h2>\n<p>Position and telemetry start switched off. On channels with a publicly known key, precise position is not available at all, so location sharing belongs on a private channel. For most households that is what the setting should have been all along.</p>\n<h2>Mixed networks</h2>\n<p>Nodes on 2.7 do not sign packets and still talk to 2.8 nodes in the default compatible mode. The exception is 2.8.0, which was withdrawn over a signing fault. Anyone still running it should update.</p>\n<p>In the United States there is one more trap: a new node whose region is set on its own screen starts on LongTurbo, and it will not hear a LongFast mesh until you change the preset.</p>\n<h2>What we would do</h2>\n<ul><li>Leave rooftop repeaters and relatives’ nodes on the 2.7 branch</li><li>Export the configuration before testing anything</li><li>Try 2.8 on a spare board, and expect to enter some settings again because the storage format changed</li></ul>"
+  },
+  "pl": {
+   "title": "Meshtastic 2.8.4 w wersji alfa: co zmieni aktualizacja",
+   "desc": "Nowe numery węzłów, ukryta pozycja i podpisywane pakiety. Sprawdzamy, które urządzenia zostawić na wersji 2.7.",
+   "alt": "Dwa węzły LoRa z nowymi numerami na schemacie sieci",
+   "html": "<p>Tuż przed świętami pojawił się firmware Meshtastic 2.8.4. Etykieta Alpha została, a lista zmian jest na tyle poważna, że aktualizowanie całej rodzinnej sieci w wigilijny wieczór byłoby kiepskim pomysłem.</p>\n<h2>Znajomi zobaczą kogoś nowego</h2>\n<p>Numer węzła powstaje teraz z klucza publicznego, a nie z adresu sprzętowego. Trudniej się pod kogoś podszyć, lecz po aktualizacji twoje urządzenie jest dla innych nieznane. Ulubione i bramki trzeba poprawić.</p>\n<h2>Prywatność włączona od początku</h2>\n<p>Pozycja i telemetria są domyślnie wyłączone. Na kanale z powszechnie znanym kluczem dokładnej pozycji nie wyślesz wcale. Do pokazywania się bliskim na mapie służy kanał prywatny.</p>\n<h2>Czy 2.7 i 2.8 się dogadają?</h2>\n<p>Tak, w domyślnym trybie zgodności. Wyjątkiem jest wycofana wersja 2.8.0, w której zawiodło podpisywanie pakietów. Kto ją ma, powinien ją wymienić.</p>\n<h2>Rada praktyczna</h2>\n<p>Przekaźnik na dachu i węzły rodziny zostaw na gałęzi 2.7. Nowość sprawdź na zapasowej płytce, po wcześniejszym zapisaniu konfiguracji do pliku. Zmienił się format pamięci, więc część ustawień może wymagać ponownego wpisania.</p>"
+  },
+  "de": {
+   "title": "Meshtastic 2.8.4: Was die neue Alpha im Netz verändert",
+   "desc": "Knotennummern aus dem Schlüssel, Position ab Werk aus, signierte Pakete. Welche Geräte besser auf 2.7 bleiben.",
+   "alt": "Zwei LoRa-Knoten mit neuen Nummern in einem Netzplan",
+   "html": "<p>Am 24. Dezember erschien Meshtastic 2.8.4, weiterhin als Alpha. Wer nur ein stabiles Familiennetz betreiben will, kann die Meldung lesen und danach nichts tun. Wer neugierig ist, sollte wissen, worauf er sich einlässt.</p>\n<h2>Kurz gefasst</h2>\n<table><thead><tr><th>Bereich</th><th>Neu in 2.8</th></tr></thead><tbody><tr><td>Knotennummer</td><td>Aus dem öffentlichen Schlüssel statt aus der Hardwareadresse</td></tr><tr><td>Position, Telemetrie</td><td>Ab Werk aus</td></tr><tr><td>Öffentliche Kanäle</td><td>Keine genaue Position mehr</td></tr><tr><td>Pakete</td><td>Lassen sich signieren</td></tr><tr><td>Langer Name</td><td>Höchstens 25 Byte</td></tr></tbody></table>\n<h2>Die Folge im Alltag</h2>\n<p>Nach dem Update taucht Ihr Gerät bei allen anderen als neuer Knoten auf. Favoriten, MQTT-Themen und Übersichten mit der alten Nummer müssen angepasst werden. Dafür verrät ein frisch eingerichteter Knoten seinen Standort nicht mehr ungefragt.</p>\n<h2>Gemischter Betrieb</h2>\n<p>Knoten mit 2.7 signieren nicht, verstehen sich im voreingestellten Kompatibilitätsmodus aber mit 2.8. Nur die zurückgezogene Version 2.8.0 macht wegen fehlerhafter Signaturen Probleme und gehört ersetzt.</p>\n<h2>Empfehlung</h2>\n<p>Dach-Repeater und die Geräte der Familie bleiben auf 2.7. Zum Ausprobieren ein Ersatzboard nehmen und vorher die Konfiguration exportieren, denn das Speicherformat hat sich geändert.</p>"
+  }
+ }
+}

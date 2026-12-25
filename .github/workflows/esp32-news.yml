@@ -1,0 +1,17 @@
+name: Publish to esp32.cloud
+on:
+  push:
+    branches: [main]
+    paths: ['esp32/**']
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Ask the site to download new articles
+        run: |
+          for i in 1 2 3; do
+            curl -sS -m 120 -A "esp32-news-actions" "https://esp32.cloud/wp-json/esp32c/v1/news-pull?t=$(date +%s)$i" && echo && break
+            sleep 60
+          done
