@@ -1,0 +1,71 @@
+{
+ "slug": "ukraine-868-mhz-lora-rules-869-4-500-mw",
+ "date": "2026-12-28",
+ "publish_at": "2026-12-28T09:00:00+02:00",
+ "image": "2026/12/ukraine-868-mhz-lora-rules-869-4-500-mw.webp",
+ "cover": {
+  "kinds": [
+   "antenna",
+   "tower"
+  ],
+  "label": "869.4-869.65 MHz"
+ },
+ "products": [
+  "heltec-v3",
+  "rak4631",
+  "ant868-out"
+ ],
+ "guides": [
+  "mesh-repeater",
+  "mesh-settings"
+ ],
+ "sources": [
+  {
+   "title": "Постанова КМУ № 262 від 25.02.2026",
+   "url": "https://zakon.rada.gov.ua/laws/show/262-2026-%D0%BF",
+   "site": "Верховна Рада"
+  },
+  {
+   "title": "Уряд змінив План розподілу і користування радіочастотним спектром",
+   "url": "https://news.dtkt.ua/society/economics/108789-uriad-zminiv-plan-rozpodilu-i-koristuvannia-radiocastotnim-spektrom",
+   "site": "Дебет-Кредит"
+  },
+  {
+   "title": "LoRa region by country",
+   "url": "https://meshtastic.org/docs/configuration/region-by-country/",
+   "site": "Meshtastic"
+  }
+ ],
+ "i18n": {
+  "uk": {
+   "title": "LoRa на 868 МГц в Україні: які правила діють після змін 2026 року",
+   "desc": "Смуга 869,4–869,65 МГц з потужністю до 500 мВт з’явилася в плані спектра. Що це змінює для Meshtastic і чому старі поради застаріли.",
+   "alt": "Антена і вежа зі смугою 868 МГц",
+   "html": "<p>«868 в Україні заборонено», «можна лише 25 міліват», «ставте регіон UA_868». Такі поради досі ходять чатами, і ще рік тому частина з них мала підстави. У березні 2026 року набрала чинності постанова Кабміну № 262, і картина змінилася.</p>\n<h2>Що записано в плані</h2><table><thead><tr><th>Смуга</th><th>Випромінена потужність</th></tr></thead><tbody><tr><td>868–868,6 МГц</td><td>до 25 мВт</td></tr><tr><td>868,7–869,2 МГц</td><td>до 25 мВт</td></tr><tr><td>869,4–869,65 МГц</td><td>до 500 мВт</td></tr></tbody></table>\n<p>Остання смуга і є регіоном EU_868 у Meshtastic. У документації проєкту для України тепер указано саме EU_868 та UA_433, з посиланням на цю постанову.</p>\n<h2>Що робити власникові ноди</h2><ul><li>Регіон EU_868. Обмеження часу передачі у 10 відсотків не вимикати</li><li>Рахувати потужність разом з антеною</li><li>Перед покупкою однаково запитати сусідів: київська спільнота працює на 433 МГц</li></ul>\n<h2>Чого план не скасовує</h2><p>Воєнний стан. Генеральний штаб може обмежувати користування спектром, а місцева військова адміністрація має право запитати, що за антена стоїть на даху. Поясніть це до встановлення, а не після. Ми не юристи, тож у спірному випадку звертайтеся до НКЕК.</p>"
+  },
+  "ru": {
+   "title": "868 МГц в Украине: почему советы из старых чатов больше не верны",
+   "desc": "История одного диапазона: от 25 милливатт до полуватта. Что изменило постановление № 262 и какой регион выбирать в Meshtastic.",
+   "alt": "Антенна и вышка с полосой 868 МГц",
+   "html": "<p>До весны 2026 года владелец LoRa-ноды в Украине жил в серой зоне. Европейские настройки использовали полосу 869,4–869,65 МГц, а в украинском плане частот внятной строки для неё не хватало. Отсюда и пошли осторожные советы: сидеть на 433 или ограничиться 25 милливаттами.</p>\n<h2>Что поменялось</h2><p>4 марта вступило в силу постановление правительства № 262. В плане теперь прямо указана полоса 869,4–869,65 МГц с излучаемой мощностью до 500 мВт. Это ровно тот участок, где работает регион EU_868.</p>\n<h2>Что осталось прежним</h2><p>Полоса 868–868,6 МГц по-прежнему с лимитом 25 мВт. На неё был рассчитан старый регион UA_868, и с EU_868 он несовместим. Увидите его в инструкции, закрывайте инструкцию: она устарела.</p>\n<h2>Значит, 433 больше не нужен?</h2><p>Нужен там, где на нём уже есть люди. В Киеве сообщество работает именно на 433 МГц. Закон разрешает обе частоты, а с кем вы будете говорить, решают соседи.</p>\n<h2>И не забывайте о войне</h2><p>В особый период пользование спектром могут ограничить, даже если план его разрешает. Ретранслятор на высоте согласуйте с военной администрацией. Это не юридическая консультация: спорные вопросы решает НКЕК.</p>"
+  },
+  "en": {
+   "title": "Ukraine aligns its 868 MHz rules with Europe: what it means for LoRa",
+   "desc": "A 2026 decree added 869.4 to 869.65 MHz at up to 500 mW. Meshtastic users can now run the ordinary EU_868 region.",
+   "alt": "Antenna and tower labelled 868 MHz",
+   "html": "<p>Radio rules rarely make cheerful reading, yet one Ukrainian decree solved a small everyday problem. Since 4 March 2026 the national spectrum plan lists 869.4 to 869.65 MHz for short-range devices with up to 500 mW of radiated power, which is the slice that European LoRa meshes use.</p>\n<h2>Before and after</h2><p>Older guides told Ukrainian users to stay on 868.0 to 868.6 MHz at 25 mW, and Meshtastic once had a separate region for it. A node set that way could not talk to European hardware on default settings. The project’s country list now shows EU_868 and UA_433 for Ukraine.</p>\n<h2>Practical notes for visitors and builders</h2><ul><li>Equipment set to EU_868 matches the current plan</li><li>The Kyiv community still runs on 433 MHz, so legal does not mean compatible</li><li>Martial law allows extra restrictions. Ask before mounting anything on a roof</li></ul><p>The wider lesson applies everywhere: check the date of a frequency guide before you trust it. This is information, not legal advice.</p>"
+  },
+  "pl": {
+   "title": "Ukraina ma już europejskie zasady dla LoRa na 868 MHz",
+   "desc": "Zakres 869,4–869,65 MHz i 500 mW trafiły do ukraińskiego planu częstotliwości. Co to daje przy wspólnych sieciach mesh.",
+   "alt": "Antena i wieża z pasmem 868 MHz",
+   "html": "<p>Od 4 marca 2026 polski i ukraiński użytkownik Meshtastic mogą ustawić ten sam region: EU_868. Wcześniej ukraiński plan częstotliwości nie zawierał jasnego wpisu dla zakresu 869,4–869,65 MHz.</p>\n<h2>Co wpisano</h2><ul><li>868–868,6 MHz: do 25 mW</li><li>868,7–869,2 MHz: do 25 mW</li><li>869,4–869,65 MHz: do 500 mW</li></ul>\n<h2>Czy węzeł z Polski zadziała po drugiej stronie?</h2><p>Technicznie tak, jeśli lokalna sieć używa 868 MHz i tego samego ustawienia wstępnego. Społeczność w Kijowie działa jednak na 433 MHz, więc sprawdź to przed wyjazdem.</p>\n<h2>A stan wojenny?</h2><p>Może oznaczać dodatkowe ograniczenia, niezależnie od planu. Nadajnika na wysokości nie montuj bez zgody miejscowych władz. To informacja, nie porada prawna.</p>"
+  },
+  "de": {
+   "title": "868 MHz in der Ukraine: neue Regeln, gleiche Region wie bei uns",
+   "desc": "Seit März 2026 sind 869,4 bis 869,65 MHz mit 500 mW im ukrainischen Frequenzplan. Folgen für Meshtastic und Hilfslieferungen.",
+   "alt": "Antenne und Turm mit dem Band 868 MHz",
+   "html": "<p>Wer LoRa-Geräte an Freunde oder Initiativen in der Ukraine schickt, bekam lange widersprüchliche Ratschläge zur Frequenz. Eine Regierungsverordnung hat die Lage vereinfacht.</p>\n<h2>Der aktuelle Stand</h2><table><thead><tr><th>Band</th><th>Strahlungsleistung</th></tr></thead><tbody><tr><td>868–868,6 MHz</td><td>bis 25 mW</td></tr><tr><td>869,4–869,65 MHz</td><td>bis 500 mW</td></tr></tbody></table><p>Das zweite Band entspricht der Region EU_868, die auch hier üblich ist. Meshtastic führt für die Ukraine inzwischen EU_868 und UA_433.</p>\n<h2>Vor dem Versand klären</h2><ul><li>Welche Frequenz nutzt das Netz am Zielort? In Kyjiw sind es 433 MHz, und dafür braucht man andere Boards</li><li>Welches Preset ist eingestellt?</li><li>Gibt es örtliche Einschränkungen? Unter Kriegsrecht sind sie möglich</li></ul><p>Anleitungen mit der Region UA_868 stammen aus der Zeit davor und führen zu Geräten, die niemanden hören. Dies ist keine Rechtsberatung.</p>"
+  }
+ }
+}

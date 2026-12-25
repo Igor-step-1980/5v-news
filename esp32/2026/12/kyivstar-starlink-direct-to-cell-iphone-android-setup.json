@@ -1,0 +1,70 @@
+{
+ "slug": "kyivstar-starlink-direct-to-cell-iphone-android-setup",
+ "date": "2026-12-26",
+ "publish_at": "2026-12-26T09:00:00+02:00",
+ "image": "2026/12/kyivstar-starlink-direct-to-cell-iphone-android-setup.webp",
+ "cover": {
+  "kinds": [
+   "satellite",
+   "phone"
+  ],
+  "label": "Direct to Cell"
+ },
+ "products": [
+  "t1000e",
+  "kit-mesh-pair"
+ ],
+ "guides": [
+  "no-signal",
+  "blackout-kit"
+ ],
+ "sources": [
+  {
+   "title": "Starlink Direct to Cell для абонентів Київстар",
+   "url": "https://kyivstar.ua/starlink",
+   "site": "Київстар"
+  },
+  {
+   "title": "Месенджери та навігація через Starlink Direct to Cell тепер доступні й на iPhone",
+   "url": "https://thedigital.gov.ua/news/how-tos/mesendzery-ta-navihatsiia-cherez-starlink-direct-to-cell-teper-dostupni-y-na-iphone",
+   "site": "Мінцифра"
+  },
+  {
+   "title": "Light Data: новий етап Starlink Direct to Cell",
+   "url": "https://kyivstar.ua/news/id160620261845",
+   "site": "Київстар"
+  }
+ ],
+ "i18n": {
+  "uk": {
+   "title": "Супутниковий зв’язок Київстар на iPhone та Android: налаштуйте до поїздки",
+   "desc": "Що ввімкнути, яку назву мережі шукати, де Direct to Cell не працює і чому пробне SMS варто надіслати ще сьогодні.",
+   "alt": "Супутник передає повідомлення на смартфон",
+   "html": "<p>Месенджери через супутник запрацювали й на iPhone. Чудова нагода перевірити телефон зараз, а не посеред лісу, де інструкцію вже не відкриєш.</p>\n<h2>Перевірка за п’ять хвилин</h2>\n<ol><li>SIM або eSIM Київстар у телефоні з підтримкою LTE. З iPhone підходять моделі від 13-ї</li><li>Оновіть систему. Для SMS на iPhone оператор називає iOS 26.2, для застосунків потрібна 27.3</li><li>Увімкніть автоматичний вибір мережі та дані в роумінгу. На iPhone ще й розділ «Супутник»</li><li>Перевірте, чи підключено послугу «Є зв’язок»: без неї застосунки через супутник не працюють</li></ol>\n<h2>Що ви побачите надворі</h2>\n<p>Там, де наземної мережі немає, з’явиться назва Kyivstar | SpaceX або позначка SAT. SMS іде від 3 до 10 хвилин, тож не надсилайте його тричі. Дзвінків поки немає.</p>\n<h2>Де розраховувати не варто</h2>\n<ul><li>У приміщенні та в транспорті</li><li>Біля кордону: сигнал слабшає приблизно за 20–50 км</li><li>На окупованих територіях і в зоні бойових дій</li></ul>\n<h2>Android та iPhone отримали різне</h2>\n<table><thead><tr><th>Телефон</th><th>Що оголошено</th></tr></thead><tbody><tr><td>Android</td><td>Viber, WhatsApp, Google Maps</td></tr><tr><td>iPhone</td><td>iMessage, WhatsApp, Apple Maps, Google Maps, «Київ Цифровий»</td></tr></tbody></table>\n<p>Telegram серед оголошених ми не знайшли. Домовтеся з рідними про WhatsApp або звичайне SMS. А для місць, де немає неба над головою, супутник не замінить ані роутера на ДБЖ, ані власної радіомережі.</p>"
+  },
+  "ru": {
+   "title": "Киевстар через спутник: семь вопросов перед первой поездкой без связи",
+   "desc": "Какие телефоны подходят, сколько идёт SMS, работает ли Telegram и почему в квартире спутник не поможет.",
+   "alt": "Спутник передаёт сообщение на смартфон",
+   "html": "<h2>На каком телефоне это работает?</h2><p>На Android с LTE и на iPhone начиная с 13-го. Поддержку конкретной модели определяет производитель.</p>\n<h2>Что с версией iOS?</h2><p>Для SMS оператор указывает iOS 26.2, для мессенджеров и карт нужна 27.3. Проще обновиться до последней.</p>\n<h2>Нужно ли что-то подключать?</h2><p>SMS идут по обычному тарифу. Для приложений должна быть активна услуга «Є зв’язок»: в части тарифов она есть, в остальных оформляется отдельно.</p>\n<h2>Какие приложения доступны?</h2><p>На Android объявлены Viber, WhatsApp и Google Maps. На iPhone iMessage, WhatsApp, карты Apple и Google, «Київ Цифровий». Telegram в этих списках мы не нашли.</p>\n<h2>Как понять, что телефон на спутнике?</h2><p>Вместо обычной сети появится Kyivstar | SpaceX или SAT. Нужны автоматический выбор сети и включённые данные в роуминге.</p>\n<h2>Сколько ждать?</h2><p>SMS доходит за 3–10 минут. Это связь для «мы живы, едем домой», а не для переписки.</p>\n<h2>Выручит ли в блэкаут дома?</h2><p>Только если выйти на улицу и вышки действительно молчат. Под крышей сигнала не будет. Дома полезнее роутер на ИБП, а для связи с соседними улицами пара LoRa-нод.</p>\n<p>И главное: отправьте первое спутниковое SMS заранее, в поле за городом. Тогда в нужный момент вы не будете искать, какой переключатель забыли.</p>"
+  },
+  "en": {
+   "title": "Satellite messaging on ordinary phones: what Ukraine’s rollout shows",
+   "desc": "Kyivstar now offers texts and light data over Starlink on Android and iPhone. The practical limits are useful wherever you live.",
+   "alt": "Satellite sending a message to a smartphone",
+   "html": "<p>Ukraine has become one of the more instructive places to watch direct-to-phone satellite service, because people there need it for reasons beyond hiking. In mid-December the operator Kyivstar opened light data to iPhones, after starting with Android in June.</p>\n<h2>The good part</h2><p>No extra hardware. A phone with LTE, or an iPhone 13 and later on a recent iOS, connects to a network shown as Kyivstar | SpaceX. Texts are billed at the normal rate.</p>\n<h2>The limits nobody puts in the headline</h2>\n<ul><li>A text takes 3 to 10 minutes</li><li>It works outdoors under open sky, and not indoors or in a vehicle</li><li>There are no voice calls yet</li><li>Only selected apps work, and the lists differ between Android and iPhone</li><li>Coverage weakens 20 to 50 km from the border and is unavailable in combat areas</li></ul>\n<h2>What to take from it</h2><p>If your own operator announces something similar, ask four questions: which apps, which phones, what it costs, and whether you can test it before you need it. Then keep a second method for indoors. During a power cut, a router on battery backup solves more problems than a satellite does.</p>"
+  },
+  "pl": {
+   "title": "SMS przez satelitę ze zwykłego telefonu: czego uczy przykład Ukrainy",
+   "desc": "Kyivstar udostępnił wiadomości i mapy przez Starlink także na iPhone’ach. Sprawdzamy, co działa, a co pozostaje obietnicą.",
+   "alt": "Satelita przesyła wiadomość do telefonu",
+   "html": "<p>Za naszą wschodnią granicą zwykły telefon łączy się już z satelitą bez żadnej przystawki. W czerwcu usługa danych ruszyła testowo na Androidzie, w grudniu dołączyły iPhone’y.</p>\n<table><thead><tr><th>Pytanie</th><th>Odpowiedź</th></tr></thead><tbody><tr><td>Jaki telefon</td><td>Android z LTE, iPhone od modelu 13</td></tr><tr><td>Ile trwa SMS</td><td>Od 3 do 10 minut</td></tr><tr><td>Rozmowy</td><td>Jeszcze nie</td></tr><tr><td>W budynku</td><td>Nie</td></tr><tr><td>Przy granicy</td><td>Sygnał słabnie 20–50 km od niej</td></tr></tbody></table>\n<h2>Wniosek dla nas</h2><p>Jadąc do Ukrainy, nie zakładaj, że usługa zadziała na polskiej karcie: opisano ją dla abonentów Kyivstar. U siebie zapytaj operatora, czy planuje coś podobnego, jakie aplikacje obejmie i czy da się to wypróbować przed wyjazdem w góry.</p>\n<p>Na awarię prądu w mieszkaniu satelita nie pomoże. Tam lepszy jest router na zasilaniu awaryjnym i włączone połączenia przez Wi-Fi.</p>"
+  },
+  "de": {
+   "title": "Direct to Cell im Alltag: Was Kyivstar und Starlink zeigen",
+   "desc": "Nachrichten über Satellit gehen in der Ukraine jetzt auch mit dem iPhone. Ein Blick auf Voraussetzungen, Wartezeiten und Grenzen.",
+   "alt": "Satellit sendet eine Nachricht an ein Smartphone",
+   "html": "<p>Ein gewöhnliches Handy, freier Himmel und ein paar Minuten Geduld: Mehr braucht es in der Ukraine nicht, um ohne Mobilfunkmast eine SMS zu senden. Seit Dezember laufen dort auch auf dem iPhone ausgewählte Apps über Starlink-Satelliten.</p>\n<h2>Was verlangt wird</h2><p>Ein LTE-fähiges Android-Gerät oder ein iPhone ab Modell 13 mit aktuellem iOS, dazu automatische Netzwahl und aktiviertes Datenroaming. Das Netz meldet sich als Kyivstar | SpaceX.</p>\n<h2>Was man wissen sollte</h2><ul><li>Eine SMS braucht 3 bis 10 Minuten</li><li>In Gebäuden und Fahrzeugen klappt es nicht zuverlässig</li><li>Telefonieren ist noch nicht möglich</li><li>Für Apps ist eine Zusatzoption nötig, sofern der Tarif sie nicht enthält</li></ul>\n<h2>Für die eigene Vorsorge</h2><p>Satellit deckt den Fall „draußen ohne Netz“ ab. Den Fall „drinnen ohne Strom“ lösen eine kleine USV für den Router und WLAN-Telefonie. Wer beides vorbereitet und einmal ausprobiert, ist weiter als mit jedem neuen Handy.</p>"
+  }
+ }
+}

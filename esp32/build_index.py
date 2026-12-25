@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Checks every article and writes index.json (list of files with hashes). Run before each commit."""
-import glob, hashlib, json, os, re, sys
+import datetime, glob, hashlib, json, os, re, sys
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 items, bad = [], []
 for f in sorted(glob.glob('20*/*/*.json'), reverse=True):
@@ -22,7 +22,13 @@ for f in sorted(glob.glob('20*/*/*.json'), reverse=True):
     if not img or not os.path.exists(img): bad.append(f'{f}: image is missing')
     elif os.path.getsize(img) > 400_000: bad.append(f'{f}: image is larger than 400 KB')
     h = hashlib.sha1(raw + (open(img, 'rb').read() if img and os.path.exists(img) else b'')).hexdigest()[:16]
-    items.append({'f': f, 'h': h})
+    it = {'f': f, 'h': h}
+    if d.get('publish_at'):
+        try:
+            it['t'] = int(datetime.datetime.fromisoformat(d['publish_at']).timestamp())
+        except ValueError:
+            bad.append(f'{f}: publish_at must look like 2026-12-29T09:00:00+02:00')
+    items.append(it)
 if bad:
     print('\n'.join(bad)); sys.exit(1)
 json.dump({'items': items[:200]}, open('index.json', 'w'), indent=0)

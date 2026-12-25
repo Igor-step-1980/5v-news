@@ -1,8 +1,23 @@
 {
 "items": [
 {
+"f": "2026/12/ukraine-868-mhz-lora-rules-869-4-500-mw.json",
+"h": "757ade971dd0c12b",
+"t": 1798441200
+},
+{
 "f": "2026/12/meshtastic-2-8-4-alpha-what-changes.json",
 "h": "c8dd5082eb653fcc"
+},
+{
+"f": "2026/12/kyivstar-starlink-direct-to-cell-iphone-android-setup.json",
+"h": "2bcd06aca3f55900",
+"t": 1798268400
+},
+{
+"f": "2026/12/heltec-v4-transmit-power-setting-28-dbm.json",
+"h": "40eabc0c13f3d82b",
+"t": 1798354800
 }
 ]
 }

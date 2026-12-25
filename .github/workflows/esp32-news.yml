@@ -3,7 +3,11 @@ on:
   push:
     branches: [main]
     paths: ['esp32/**']
+  schedule:
+    - cron: '7 * * * *'   # every hour: articles whose time has come appear on the site
   workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   ping:
     runs-on: ubuntu-latest

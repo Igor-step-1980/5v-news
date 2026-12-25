@@ -1,0 +1,51 @@
+name: Write article for esp32.cloud
+# Works only after the owner adds the secret CLAUDE_CODE_OAUTH_TOKEN. Without it every run ends at the first step.
+on:
+  schedule:            # UTC. Kyiv in winter: 7:41, 11:41, 20:41. The first successful run writes, the others stop.
+    - cron: '41 5 * * *'
+    - cron: '41 9 * * *'
+    - cron: '41 18 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: esp32-write
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      HAS_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: need
+        name: Is an article needed today?
+        run: |
+          if [ "$HAS_TOKEN" != "true" ]; then echo "Secret CLAUDE_CODE_OAUTH_TOKEN is not set"; echo "go=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "go=$(python3 esp32/need.py)" | tee -a "$GITHUB_OUTPUT"
+      - name: Claude writes
+        if: steps.need.outputs.go == 'yes'
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: "Прочитай файл esp32/TASK.md и выполни задание полностью."
+          claude_args: '--max-turns 90 --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch" --disallowedTools "Bash"'
+      - name: Cover, check, commit
+        if: steps.need.outputs.go == 'yes'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git fetch -q origin main
+          git checkout -q -f -B main origin/main   # keeps only the new files, drops edits of existing ones
+          pip install -q pillow
+          python3 esp32/cover.py
+          python3 esp32/build_index.py
+          git add esp32/20* esp32/index.json
+          git diff --cached --quiet && { echo "No new article"; exit 1; }
+          git -c user.name="esp32-news" -c user.email="actions@users.noreply.github.com" commit -q -m "ESP32 $(TZ=Europe/Kyiv date +%F)"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
+      - name: Tell the site
+        if: steps.need.outputs.go == 'yes'
+        run: sleep 20; curl -sS -m 120 -A "esp32-news-actions" "https://esp32.cloud/wp-json/esp32c/v1/news-pull?t=$(date +%s)"

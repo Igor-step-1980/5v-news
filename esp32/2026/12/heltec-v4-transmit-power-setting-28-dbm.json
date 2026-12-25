@@ -1,0 +1,71 @@
+{
+ "slug": "heltec-v4-transmit-power-setting-28-dbm",
+ "date": "2026-12-27",
+ "publish_at": "2026-12-27T09:00:00+02:00",
+ "image": "2026/12/heltec-v4-transmit-power-setting-28-dbm.webp",
+ "cover": {
+  "kinds": [
+   "node",
+   "chart"
+  ],
+  "label": "Heltec V4: 22 = 28 dBm"
+ },
+ "products": [
+  "heltec-v4",
+  "heltec-v3",
+  "ant868-out"
+ ],
+ "guides": [
+  "mesh-gear",
+  "mesh-repeater"
+ ],
+ "sources": [
+  {
+   "title": "MeshCore FAQ: transmit power of high-power boards",
+   "url": "https://github.com/meshcore-dev/MeshCore/blob/main/docs/faq.md",
+   "site": "GitHub"
+  },
+  {
+   "title": "Heltec WiFi LoRa 32 (V4)",
+   "url": "https://www.cnx-software.com/2025/11/27/heltec-wifi-lora-32-v4-an-esp32-s3-off-grid-lora-meshtastic-communicator-with-solar-input-gnss-and-28dbm-tx-power/",
+   "site": "CNX Software"
+  },
+  {
+   "title": "LoRa configuration",
+   "url": "https://meshtastic.org/docs/configuration/radio/lora/",
+   "site": "Meshtastic"
+  }
+ ],
+ "i18n": {
+  "uk": {
+   "title": "Heltec V4: у застосунку 22 dBm, а з антени виходить 28",
+   "desc": "Підсилювач на платі додає потужність, про яку меню мовчить. Рахуємо, коли нода виходить за дозволені 500 мВт.",
+   "alt": "Нода Heltec V4 і графік потужності",
+   "html": "<p>Ви ставите в MeshCore 22, бо так радили для V3. На Heltec V4 це вже не 158 мВт, а понад пів вата. Плата має підсилювач, а число в застосунку керує чипом перед ним.</p>\n<h2>Що означають числа</h2><table><thead><tr><th>У застосунку</th><th>На виході плати</th></tr></thead><tbody><tr><td>10 dBm</td><td>22 dBm, близько 0,15 Вт</td></tr><tr><td>22 dBm</td><td>28 dBm, 0,5–0,6 Вт</td></tr></tbody></table><p>Таблиця з документації MeshCore. В інших прошивках число може означати інше, тож не переносьте її наосліп.</p>\n<h2>Рахуємо разом з антеною</h2><p>Ліміт у смузі 869,4–869,65 МГц стосується випроміненої потужності: 500 мВт, або 27 dBm. Візьмемо антену 5,8 dBi без втрат у кабелі. З 22 dBm на платі виходить близько 25,7 dBm: у межах. З 28 dBm виходить майже 31,7 dBm, тобто приблизно півтора вата. Утричі більше за дозволене.</p>\n<h2>Що робити</h2><ul><li>З вуличною антеною лишайте 10 у застосунку</li><li>Спершу прикрутіть антену, потім вмикайте живлення: з підсилювачем помилка дорожча</li><li>Не чекайте, що почуєте далі. Передавач допомагає лише тим, хто слухає вас</li></ul>"
+  },
+  "ru": {
+   "title": "Сколько на самом деле излучает Heltec V4 и когда это уже нарушение",
+   "desc": "Цифра мощности в MeshCore на этой плате не равна выходной. Простой расчёт с антенной 5,8 dBi и безопасное значение.",
+   "alt": "Нода Heltec V4 и график мощности",
+   "html": "<p>Есть ловушка, в которую попадает почти каждый, кто меняет Heltec V3 на V4: переносит настройки один в один. Размер тот же, выводы те же, а мощность другая.</p>\n<p>На V4 после радиочипа стоит усилитель. В документации MeshCore указано: значение 10 даёт на выходе 22 dBm, а 22 превращается в 28 dBm, то есть в 0,5–0,6 Вт.</p>\n<h2>Арифметика на салфетке</h2><p>Закон считает излучаемую мощность: в полосе EU_868 это 500 мВт, 27 dBm. К мощности платы прибавляем усиление антенны и вычитаем 2,15 дБ, чтобы перейти к тем же единицам.</p><ul><li>22 + 5,8 − 2,15 = 25,65 dBm. Укладываемся</li><li>28 + 5,8 − 2,15 = 31,65 dBm. Это около 1,5 Вт, втрое больше нормы</li></ul><p>Потери в кабеле уменьшат результат, но прятаться за них не стоит.</p>\n<h2>Стоит ли вообще брать V4?</h2><p>Да, ради солнечного входа и разъёма GNSS. Ради дальности нет: лишние децибелы слышат другие, а ваша нода лучше слышать не начинает. Поднятая на два метра антенна работает в обе стороны и ничего не нарушает.</p>"
+  },
+  "en": {
+   "title": "Heltec V4 power setting: why 22 in the app means 28 dBm out",
+   "desc": "The board’s amplifier sits after the radio chip, so familiar numbers mislead. A quick check against the European 500 mW limit.",
+   "alt": "Heltec V4 node and a power chart",
+   "html": "<p>Swap a Heltec V3 for a V4, copy the settings, and you may have tripled your radiated power without noticing. The V4 places an amplifier behind the SX1262, and the number in the app controls the chip in front of it.</p>\n<h2>What MeshCore documents</h2><ul><li>Setting 10 gives about 22 dBm at the output</li><li>Setting 22 gives about 28 dBm, or 0.5 to 0.6 W</li></ul><p>Other firmware may translate the value differently, so check its own documentation.</p>\n<h2>Add the antenna</h2><p>In the European 869.4 to 869.65 MHz band the limit is 500 mW radiated, which is 27 dBm ERP. With a 5.8 dBi antenna and no cable loss, 22 dBm works out at 25.65 dBm ERP. At 28 dBm you reach 31.65 dBm, roughly 1.5 W. Rules in North America differ, so do this sum with your local figures.</p>\n<h2>Is the V4 still worth buying?</h2><p>For its solar input and GNSS connector, yes. For range, spend the money on antenna height. More transmit power helps others hear you and does nothing for your own reception.</p>"
+  },
+  "pl": {
+   "title": "Heltec V4 i moc nadawania: ustawiasz 22, wysyłasz 28 dBm",
+   "desc": "Wzmacniacz na płytce zmienia znaczenie liczby w aplikacji. Sprawdzamy, kiedy przekraczasz limit 500 mW.",
+   "alt": "Węzeł Heltec V4 i wykres mocy",
+   "html": "<p>Czy można złamać przepisy, kopiując ustawienia ze starej płytki? Przy przesiadce z Heltec V3 na V4 niestety tak.</p>\n<h2>Skąd różnica</h2><p>W V4 za układem SX1262 pracuje wzmacniacz. Według dokumentacji MeshCore wartość 10 daje na wyjściu 22 dBm, a wartość 22 aż 28 dBm.</p>\n<h2>Szybkie sprawdzenie</h2><table><thead><tr><th>Wyjście płytki</th><th>Z anteną 5,8 dBi</th><th>Limit 27 dBm ERP</th></tr></thead><tbody><tr><td>22 dBm</td><td>25,65 dBm</td><td>W normie</td></tr><tr><td>28 dBm</td><td>31,65 dBm, około 1,5 W</td><td>Przekroczony</td></tr></tbody></table><p>Obliczenie nie uwzględnia strat w kablu.</p>\n<h2>Zalecenie</h2><p>Z anteną zewnętrzną zostaw 10. Dodatkowa moc nie poprawia odbioru, za to wyżej zawieszona antena pomaga w obie strony. V4 kupuj dla wejścia solarnego i złącza GNSS, nie dla decybeli.</p>"
+  },
+  "de": {
+   "title": "Heltec V4: Die Zahl in der App ist nicht die Sendeleistung",
+   "desc": "Aus 22 werden 28 dBm. Was der Verstärker auf dem Board mit dem Grenzwert von 500 mW zu tun hat und welcher Wert passt.",
+   "alt": "Heltec-V4-Knoten mit Leistungsdiagramm",
+   "html": "<p>Beim Umstieg vom Heltec V3 auf das V4 übernehmen viele einfach ihre Einstellungen. Genau das führt hier in die Irre, denn hinter dem Funkchip sitzt jetzt ein Verstärker.</p>\n<h2>Laut MeshCore-Dokumentation</h2><p>Der Wert 10 ergibt am Ausgang rund 22 dBm. Der Wert 22 ergibt rund 28 dBm, also 0,5 bis 0,6 W.</p>\n<h2>Rechnung mit Dachantenne</h2><p>Erlaubt sind bei 869,4 bis 869,65 MHz 500 mW Strahlungsleistung, das sind 27 dBm ERP. Eine Antenne mit 5,8 dBi hebt 22 dBm auf 25,65 dBm ERP. Aus 28 dBm werden 31,65 dBm, knapp 1,5 W und damit das Dreifache des Zulässigen. Kabelverluste sind nicht eingerechnet.</p>\n<h2>Was tun?</h2><ul><li>Mit Außenantenne bei 10 bleiben</li><li>Bei anderer Firmware deren eigene Tabelle prüfen</li><li>Für mehr Reichweite die Antenne höher setzen, das verbessert auch den Empfang</li></ul>"
+  }
+ }
+}
