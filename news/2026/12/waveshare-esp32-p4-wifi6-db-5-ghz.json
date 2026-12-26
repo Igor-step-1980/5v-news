@@ -1,0 +1,48 @@
+{
+  "slug": "waveshare-esp32-p4-wifi6-db-5-ghz",
+  "title": "ESP32-P4 отримав Wi-Fi на 5 ГГц: чим нова плата Waveshare відрізняється від попередньої",
+  "seo_title": "Waveshare ESP32-P4-WIFI6-DB: Wi-Fi 5 ГГц | 5V",
+  "meta_desc": "Waveshare замінила ESP32-C6 на ESP32-C5: плата ESP32-P4-WIFI6-DB працює у 2,4 і 5 ГГц. Порівняння з попередницею, ціни, версії та нюанси прошивки.",
+  "focus_kw": "ESP32-P4-WIFI6-DB",
+  "excerpt": "На платі розміром із палець — ESP32-P4 на 400 МГц, входи для камери й дисплея та дводіапазонний Wi-Fi 6. Порівнюємо з попередньою версією і розбираємо, кому вистачить старої.",
+  "html": "<p>ESP32-P4 — найпотужніший мікроконтролер Espressif для екранів і камер, але власного радіо в ньому немає. Тому виробники плат ставлять поруч другий чип, який відповідає за зв’язок. Досі у Waveshare це був ESP32-C6, що вміє лише 2,4 ГГц. У новій ESP32-P4-WIFI6-DB, про яку 23 грудня написав CNX Software, його місце зайняв ESP32-C5, і плата вийшла в діапазон 5 ГГц.</p>\n\n<h2>Стара й нова поруч</h2>\n<table><thead><tr><th></th><th>ESP32-P4-WIFI6</th><th>ESP32-P4-WIFI6-DB</th></tr></thead><tbody>\n<tr><td>Основний чип</td><td>ESP32-P4, 2 ядра RISC-V, 400 МГц</td><td>той самий клас, 400 МГц</td></tr>\n<tr><td>Радіочип</td><td>ESP32-C6</td><td><strong>ESP32-C5</strong></td></tr>\n<tr><td>Wi-Fi 6</td><td>2,4 ГГц</td><td><strong>2,4 і 5 ГГц</strong></td></tr>\n<tr><td>Bluetooth</td><td>5 LE</td><td>5 LE</td></tr>\n<tr><td>Пам’ять</td><td>32 МБ PSRAM, 32 МБ flash</td><td>32 МБ PSRAM, 32 МБ flash</td></tr>\n<tr><td>Вільні GPIO</td><td>27</td><td>27</td></tr>\n<tr><td>Ціна у Waveshare</td><td>29,99 $ за версію з гребінками</td><td>від 26,99 до 83,99 $ залежно від комплекту</td></tr>\n</tbody></table>\n<p>Змінилося, по суті, одне: радіо. Камера, екран, звук і гребінки на 2 × 20 контактів лишилися, тож для більшості проєктів вибір зводиться до запитання, чи потрібні вам 5 ГГц.</p>\n\n<h2>Коли 5 ГГц справді допоможуть</h2>\n<p>Для датчика температури різниці не буде. Вона з’являється там, де ESP32-P4 і має сенс: коли плата передає відео. Чип апаратно стискає його в H.264 і JPEG, і вузьким місцем стає ефір. У багатоквартирному будинку діапазон 2,4 ГГц ділять десятки сусідських роутерів, Bluetooth і Zigbee, а у 5 ГГц зазвичай вільніше.</p>\n<p>Зворотний бік: 5 ГГц гірше проходить крізь стіни. Камеру в гаражі чи на подвір’ї, найімовірніше, доведеться залишити на 2,4 ГГц. Добре, що плата вміє обидва діапазони й вибирати можна під місце.</p>\n\n<h2>Що є на платі</h2>\n<ul>\n<li><strong>Камера:</strong> 2-лінійний MIPI CSI, у комплектах — 5-мегапіксельна на сенсорі OV5647.</li>\n<li><strong>Екран:</strong> 2-лінійний MIPI DSI, підтримуються панелі Waveshare на 5, 7, 8 і 10,1 дюйма.</li>\n<li><strong>Звук:</strong> вбудований мікрофон і роз’єм для динаміка 8 Ом, 2 Вт.</li>\n<li><strong>USB:</strong> Type-C для живлення й прошивки, окремий 4-контактний роз’єм USB 2.0 OTG.</li>\n<li><strong>Накопичувач:</strong> слот microSD.</li>\n<li><strong>Розумний дім:</strong> ESP32-C5 має радіо 802.15.4, тобто апаратну основу для Zigbee і Thread.</li>\n</ul>\n<p>Розмір — 70 × 21 мм без урахування друкованої антени. CNX Software називає її найкомпактнішою з плат на зв’язці P4 та C5.</p>\n\n<h2>Як не помилитися з версією</h2>\n<p>Варіантів вісім, і відрізняються вони літерами наприкінці назви:</p>\n<ul>\n<li><strong>M</strong> — гребінки вже припаяні. Без цієї літери паяти їх доведеться самому.</li>\n<li><strong>U</strong> — зовнішня антена замість друкованої. Беріть, якщо плата піде в металевий корпус.</li>\n<li><strong>KIT-A</strong> — додано камеру, шлейф, динамік і кабель USB.</li>\n<li><strong>KIT-B</strong> — те саме плюс сенсорний екран 10,1 дюйма, 800 × 1280.</li>\n</ul>\n\n<h2>Два чипи — дві прошивки</h2>\n<p>Це головна відмінність від звичної ESP32, де все в одному кристалі. Ваша програма працює на P4, а C5 виконує власну прошивку й спілкується з ним через шину SDIO за протоколом ESP-Hosted. З заводу C5 уже прошитий, і чіпати його без потреби не варто. Але якщо оновите бібліотеку ESP-Hosted, оновіть і прошивку радіочипа, бо версії мають збігатися. Для цього на платі виведено окремий UART.</p>\n<p>Ще один нюанс: на платі стоїть новіша ревізія P4, яку CNX Software називає ESP32-P4X. Готовий бінарний файл зі старішої плати може не підійти, тому проєкт краще зібрати заново у свіжій версії ESP-IDF або Arduino.</p>\n\n<div class=\"fvn-box\"><b>Ціна теж змінилася</b>Коли попередня плата вийшла влітку 2025 року, LinuxGizmos вказував 13,99 $ за базову версію і на долар більше за версію з гребінками. Зараз остання коштує у Waveshare 29,99 $, удвічі дорожче. Тож радити «почекати, поки подешевшає» ми б не стали.</div>\n\n<h2>Кому брати, а кому ні</h2>\n<p><strong>Нова плата підійде</strong> для відеодомофона, панелі керування з екраном, камери з трансляцією в щільній забудові.</p>\n<p><strong>Старої з ESP32-C6 вистачить</strong>, якщо роутер працює лише на 2,4 ГГц або відео ви не передаєте.</p>\n<p><strong>Обидві зайві</strong>, якщо потрібно вмикати реле, читати датчики чи світити стрічкою. Із цим упорається звичайний ESP32, ESP32-C3 або S3: вони дешевші, мають вбудоване радіо й одну прошивку замість двох.</p>",
+  "tags": [
+    "ESP32-P4",
+    "ESP32-C5",
+    "Waveshare",
+    "Wi-Fi 6",
+    "плати розробки"
+  ],
+  "sources": [
+    {
+      "title": "Waveshare ESP32-P4-WIFI6-DB board gains dual-band WiFi 6",
+      "url": "https://www.cnx-software.com/2026/12/23/waveshare-esp32-p4-wifi6-db-board-gains-dual-band-wifi-6-ships-with-optional-touch-display-camera-and-speaker/",
+      "site": "CNX Software"
+    },
+    {
+      "title": "ESP32-P4-WIFI6-DB — сторінка виробника",
+      "url": "https://www.waveshare.com/esp32-p4-wifi6-db.htm",
+      "site": "Waveshare"
+    },
+    {
+      "title": "ESP32-P4-WIFI6-DB Compared Across 8 Waveshare Kits and Boards",
+      "url": "https://www.embedsbc.com/waveshare-esp32-p4-wifi6-db-camera-display-kits/",
+      "site": "EmbedSBC"
+    },
+    {
+      "title": "ESP32-P4-WIFI6 development board with Wi-Fi 6 and Bluetooth 5 support",
+      "url": "https://linuxgizmos.com/esp32-p4-wifi6-development-board-with-wi-fi-6-and-bluetooth-5-support/",
+      "site": "LinuxGizmos"
+    }
+  ],
+  "products": [
+    "ESP32",
+    "ESP32-S3",
+    "ESP32-C3",
+    "камера OV5647"
+  ],
+  "image_prompt": "Top-down macro of a slim elongated black development board with two metal-shielded chips of different size, flat ribbon cables leading to a tiny camera module on one side and a glowing touchscreen panel on the other, two translucent rings of radio waves in blue and orange rising from the smaller chip, dark navy desk mat, soft cinematic light, no text, no logos, no people",
+  "image_alt": "Плата з двома чипами, камерою та екраном, від радіочипа розходяться хвилі 2,4 і 5 ГГц",
+  "image": "news/2026/12/waveshare-esp32-p4-wifi6-db-5-ghz.webp",
+  "status": "publish"
+}
