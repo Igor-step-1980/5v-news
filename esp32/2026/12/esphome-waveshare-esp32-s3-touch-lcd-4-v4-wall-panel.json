@@ -1,0 +1,84 @@
+{
+ "slug": "esphome-waveshare-esp32-s3-touch-lcd-4-v4-wall-panel",
+ "date": "2026-12-30",
+ "publish_at": "2026-12-30T09:00:00+02:00",
+ "image": "2026/12/esphome-waveshare-esp32-s3-touch-lcd-4-v4-wall-panel.webp",
+ "cover": {
+  "kinds": [
+   "panel",
+   "house",
+   "chart"
+  ],
+  "label": "ESPHome + ESP32-S3-Touch-LCD-4 V4.0"
+ },
+ "products": [],
+ "guides": [
+  "home-assistant",
+  "pins",
+  "wifi-drops"
+ ],
+ "sources": [
+  {
+   "title": "Hardware reference and examples, ESP32-S3-Touch-LCD-4 V4.0",
+   "url": "https://github.com/waveshareteam/ESP32-S3-Touch-LCD-4",
+   "site": "Waveshare, GitHub"
+  },
+  {
+   "title": "Waveshare CH32V003 I/O Expander",
+   "url": "https://esphome.io/components/waveshare_io_ch32v003/",
+   "site": "ESPHome"
+  },
+  {
+   "title": "MIPI RGB Display Driver",
+   "url": "https://esphome.io/components/display/mipi_rgb/",
+   "site": "ESPHome"
+  },
+  {
+   "title": "Waveshare ESP32-S3 LCD Touch 4\"",
+   "url": "https://community.home-assistant.io/t/waveshare-esp32-s3-lcd-touch-4/958693",
+   "site": "Home Assistant Community"
+  },
+  {
+   "title": "Waveshare ESP32-S3-Touch-LCD-4 revision V4 board",
+   "url": "https://github.com/batuakan/ESPHelm/pull/54",
+   "site": "ESPHelm, GitHub"
+  },
+  {
+   "title": "¡Esta pantalla tiene funciones increíbles!",
+   "url": "https://www.youtube.com/shorts/knPescLENvg",
+   "site": "YouTube, Cómo Lo Hice Inventor"
+  }
+ ],
+ "i18n": {
+  "en": {
+   "title": "Home Assistant wall panel on Waveshare ESP32-S3-Touch-LCD-4 V4.0: ESPHome pin map",
+   "desc": "ESPHome now has drivers for both the 4-inch screen and the CH32V003 chip on V4.0. A pin table, the right start order and the traps owners hit.",
+   "alt": "Touch panel, house and chart",
+   "html": "<p>In February an owner in the <a href=\"https://community.home-assistant.io/t/waveshare-esp32-s3-lcd-touch-4/958693\">Home Assistant forum</a> gave up on this board: picture yes, touch no. The missing piece then was a driver for the CH32V003 helper chip that came with V4.0. It has since become a regular <a href=\"https://esphome.io/components/waveshare_io_ch32v003/\">ESPHome component</a>, present in version 2026.9.1, so old recipes with external components can be retired.</p>\n<h2>The pin map for V4.0</h2>\n<p>Taken from Waveshare's own <a href=\"https://github.com/waveshareteam/ESP32-S3-Touch-LCD-4\">hardware notes and examples</a>.</p>\n<table><thead><tr><th>Function</th><th>Where it is</th></tr></thead><tbody><tr><td>I2C: touch, clock, helper</td><td>SDA GPIO15, SCL GPIO7</td></tr><tr><td>Helper chip</td><td>CH32V003, address 0x24</td></tr><tr><td>Touch reset</td><td>helper pin 1</td></tr><tr><td>Screen reset</td><td>helper pin 3</td></tr><tr><td>Power hold</td><td>helper pin 5</td></tr><tr><td>Buzzer</td><td>helper pin 6</td></tr><tr><td>Screen setup bus</td><td>clock GPIO2, data GPIO1, select GPIO42</td></tr><tr><td>RS485</td><td>transmit GPIO44, receive GPIO43</td></tr><tr><td>CAN</td><td>transmit GPIO6, receive GPIO0</td></tr></tbody></table>\n<h2>Building the config</h2>\n<ol><li>Set the board to ESP32-S3 with 16 MB flash, octal PSRAM and the ESP-IDF framework. The <a href=\"https://esphome.io/components/display/mipi_rgb/\">display driver</a> needs both PSRAM and ESP-IDF</li><li>Add the I2C bus, then the waveshare_io_ch32v003 hub</li><li>Add the display with platform mipi_rgb and model WAVESHARE-4-480x480. RGB pins and timings come with the model, do not copy them by hand</li><li>Add gt911 touch with its reset on helper pin 1</li><li>Use the component's PWM output for the backlight</li><li>Only then add LVGL pages</li></ol>\n<h2>Problems others have already solved</h2>\n<ul><li>Black screen on a cold start: the display is initialised before the helper. A working forum setup gives the display setup_priority -50</li><li>Picture upside down: rotation 180</li><li>Endless beeping: drive helper pin 6 low at boot</li><li>Dies on battery: helper pin 5 is the power latch and has to stay high</li><li>Backlight slider works backwards: set inverted on the PWM output</li></ul>\n<p>One forum config names GPIO44 as the backlight. In Waveshare's files that pin is the RS485 transmitter, so on V4.0 leave it alone.</p>\n<p>We assembled this from documentation and owners' reports and did not run it on a board. If yours is Rev3.0 or older, the helper is a TCA9554 and the reset pins differ.</p>"
+  },
+  "uk": {
+   "title": "Настінний пульт Home Assistant на екрані Waveshare 4\": збираємо в ESPHome",
+   "desc": "Світло, котел, заряд акумулятора на квадратному екрані біля дверей. Які виводи задати в ESPHome для V4.0 і що робити, коли екран чорний.",
+   "alt": "Сенсорна панель, будинок і графік",
+   "html": "<p>Телефон сів, інтернету немає, а треба дізнатися, скільки лишилося в акумуляторі. Екран на стіні, який бере дані з локального Home Assistant, у такій ситуації зручніший за застосунок. Він працює, доки живі роутер і сервер.</p>\n<p>Плата Waveshare ESP32-S3-Touch-LCD-4 підходить для цього краще, ніж рік тому: у ESPHome 2026.9.1 вже є вбудований <a href=\"https://esphome.io/components/waveshare_io_ch32v003/\">драйвер</a> її допоміжної мікросхеми CH32V003. Усе нижче стосується ревізії V4.0.</p>\n<h2>Мінімум, з якого оживає екран</h2>\n<ul><li>Процесор ESP32-S3, 16 МБ flash, PSRAM у режимі octal, фреймворк ESP-IDF</li><li>Шина I2C: SDA GPIO15, SCL GPIO7</li><li>Концентратор waveshare_io_ch32v003 з адресою 0x24</li><li>Дисплей mipi_rgb, модель <a href=\"https://esphome.io/components/display/mipi_rgb/\">WAVESHARE-4-480x480</a>, скидання на виводі 3 концентратора</li><li>Сенсор gt911, скидання на виводі 1</li><li>Підсвітка через вихід PWM того самого концентратора</li></ul>\n<p>Десятки виводів RGB вписувати не треба, вони вже закладені в модель.</p>\n<h2>Екран чорний. Чому?</h2>\n<p>Найчастіше дисплей стартує раніше за CH32V003. На <a href=\"https://community.home-assistant.io/t/waveshare-esp32-s3-lcd-touch-4/958693\">форумі Home Assistant</a> допомогло значення setup_priority -50 для дисплея. Друга причина простіша: у вас старіша ревізія з мікросхемою TCA9554.</p>\n<h2>Плата безперервно пищить?</h2>\n<p>Вивід 6 концентратора керує зумером. Вимкніть його одразу під час завантаження.</p>\n<h2>Зображення догори дриґом?</h2>\n<p>У робочих прикладах для V4.0 стоїть rotation 180.</p>\n<h2>Що винести на перший екран</h2>\n<p>Не переносьте туди весь дім. Для відключень вистачить чотирьох плиток: чи є мережа, заряд у відсотках, споживання зараз, температура надворі. Кнопки ставте великі, бо натискати їх будете в темряві. Яскравість уночі зменшуйте до кількох відсотків, V4.0 це вміє.</p>\n<h2>Живлення</h2>\n<p>Панель, роутер і сервер мають сидіти на одному резервному джерелі, інакше у потрібний момент екран покаже лише годинник. Якщо ховаєте блок живлення в стіну поруч із 220 В, роботу має виконати електрик, а низьковольтні дроти ведуть окремо від мережевих.</p>\n<p>Матеріал зібрано за документацією та досвідом власників, на платі ми його не запускали.</p>"
+  },
+  "ru": {
+   "title": "ESPHome на Waveshare ESP32-S3-Touch-LCD-4 V4.0: семь граблей и рабочие выводы",
+   "desc": "Чёрный экран, писк при включении, молчащий сенсор. Собрали ошибки владельцев дисплея на ESP32-S3 и настройки, которые их закрывают.",
+   "alt": "Сенсорная панель и чип",
+   "html": "<p>Жалобы на эту плату на форумах похожи одна на другую и почти все сводятся к микросхеме CH32V003: в V4.0 через неё идут сброс экрана, сброс сенсора, подсветка, зуммер и удержание питания. Стоит настроить её неправильно, и кажется, что сломалось сразу всё.</p>\n<h2>Симптом и причина</h2>\n<table><thead><tr><th>Что видно</th><th>Что проверить</th></tr></thead><tbody><tr><td>Чёрный экран после отключения питания</td><td>дисплей стартует раньше CH32V003, поставьте ему setup_priority -50</td></tr><tr><td>Экран работает, касаний нет</td><td>сброс GT911 должен идти через вывод 1 микросхемы CH32V003</td></tr><tr><td>Непрерывный писк</td><td>вывод 6, зуммер, выключить при загрузке</td></tr><tr><td>Картинка перевёрнута</td><td>rotation 180</td></tr><tr><td>Яркость не меняется</td><td>подсветкой управляет CH32V003, а не вывод ESP32</td></tr><tr><td>От аккумулятора гаснет сразу</td><td>вывод 5 держит питание, он должен оставаться включённым</td></tr><tr><td>Молчит RS485</td><td>журнал ESPHome занял те же выводы, переведите его на USB</td></tr></tbody></table>\n<p>Последний пункт стоит пояснить. RS485 здесь сидит на GPIO44 и GPIO43, это штатные выводы последовательного порта ESP32-S3. Поэтому в <a href=\"https://github.com/waveshareteam/ESP32-S3-Touch-LCD-4\">примерах Waveshare</a> журнал выводится через USB. В ESPHome за это отвечает параметр hardware_uart со значением USB_SERIAL_JTAG.</p>\n<h2>Что указать в конфигурации</h2>\n<ul><li>Фреймворк ESP-IDF, flash 16 МБ, PSRAM octal</li><li>I2C: GPIO15 и GPIO7. На этой же шине сенсор, часы и CH32V003 с адресом 0x24</li><li>Экран: платформа <a href=\"https://esphome.io/components/display/mipi_rgb/\">mipi_rgb</a>, модель WAVESHARE-4-480x480</li><li>Сброс экрана: вывод 3 микросхемы CH32V003</li><li>Яркость: выход PWM <a href=\"https://esphome.io/components/waveshare_io_ch32v003/\">компонента waveshare_io_ch32v003</a></li></ul>\n<h2>Старые рецепты</h2>\n<p>Обсуждение на <a href=\"https://community.home-assistant.io/t/waveshare-esp32-s3-lcd-touch-4/958693\">форуме Home Assistant</a> началось год назад, и часть советов там требует сторонних компонентов. С ESPHome 2026.9.1 драйвер CH32V003 встроен, подключать чужой репозиторий незачем. Встречается и ошибка: подсветку вешают на GPIO44, а у Waveshare это передатчик RS485.</p>\n<h2>Порядок, который экономит вечер</h2>\n<ol><li>Прошить только I2C и посмотреть адреса в журнале</li><li>Добавить CH32V003 и пискнуть зуммером</li><li>Включить подсветку</li><li>Вывести на экран одну надпись</li><li>Подключить сенсор</li><li>Заняться LVGL и страницами</li></ol>\n<p>Если застряли на втором шаге и по адресу 0x24 тишина, у вас ревизия до V4 с TCA9554, и выводы сброса там другие. Сами мы эту сборку на плате не проверяли, таблица составлена по документации и сообщениям владельцев.</p>"
+  },
+  "pl": {
+   "title": "Panel ścienny do Home Assistant na ESP32-S3: Waveshare 4 cale i ESPHome krok po kroku",
+   "desc": "Płytka V4.0 ma już sterowniki w ESPHome. Podajemy wyprowadzenia, kolejność uruchamiania i powód, dla którego ekran milknie po zaniku prądu.",
+   "alt": "Panel dotykowy, dom i wykres",
+   "html": "<p>Tablet na ścianie ma dwie wady: puchnący z czasem akumulator i system, który przestaje dostawać aktualizacje. Panel na ESP32 nie ma ani jednego, ani drugiego, za to wymaga wieczoru z plikiem YAML.</p>\n<h2>Krok 1. Upewnij się, że to V4.0</h2>\n<p>Opis dotyczy płytki z układem CH32V003. Starsze wersje mają TCA9554 i inne połączenia linii resetu.</p>\n<h2>Krok 2. Uruchom samą magistralę I2C</h2>\n<p>SDA to GPIO15, SCL to GPIO7. W dzienniku powinien pojawić się adres 0x24. Dopóki go nie ma, dalsze kroki nie mają sensu.</p>\n<h2>Krok 3. Dodaj układ pomocniczy i ekran</h2>\n<p>Komponent <a href=\"https://esphome.io/components/waveshare_io_ch32v003/\">waveshare_io_ch32v003</a> jest częścią ESPHome 2026.9.1. Ekran obsługuje platforma <a href=\"https://esphome.io/components/display/mipi_rgb/\">mipi_rgb</a> z modelem WAVESHARE-4-480x480, która potrzebuje PSRAM i ESP-IDF.</p>\n<table><thead><tr><th>Linia układu CH32V003</th><th>Do czego służy</th></tr></thead><tbody><tr><td>1</td><td>reset dotyku</td></tr><tr><td>3</td><td>reset ekranu</td></tr><tr><td>5</td><td>podtrzymanie zasilania</td></tr><tr><td>6</td><td>brzęczyk</td></tr><tr><td>7</td><td>przerwanie zegara</td></tr></tbody></table>\n<p>Taki podział podaje Waveshare w <a href=\"https://github.com/waveshareteam/ESP32-S3-Touch-LCD-4\">swoich przykładach</a>.</p>\n<h2>Krok 4. Sprawdź start na zimno</h2>\n<p>Restart programowy to za mało. Odłącz zasilanie na dziesięć sekund i włącz ponownie. Właśnie wtedy wychodzi błąd kolejności: ekran startuje, zanim CH32V003 zacznie odpowiadać. Na <a href=\"https://community.home-assistant.io/t/waveshare-esp32-s3-lcd-touch-4/958693\">forum Home Assistant</a> pomogło setup_priority -50 przy ekranie i rotation 180, bo panel w tej wersji jest odwrócony.</p>\n<h2>Krok 5. Zaplanuj miejsce i zasilanie</h2>\n<ul><li>Płytka ma 84,2 × 84,2 mm, więc zasłoni zwykłą puszkę, ale do środka nie wejdzie</li><li>Najprościej doprowadzić niskie napięcie z zasilacza umieszczonego gdzie indziej</li><li>Nie dociskaj ekranu śrubami, producent zaleca klejenie w obudowie</li><li>Prace przy instalacji 230 V zostaw elektrykowi z uprawnieniami</li></ul>\n<h2>Krok 6. Dopiero teraz wygląd</h2>\n<p>LVGL pozwala zbudować strony z przyciskami i wykresami. Zacznij od jednej, z trzema informacjami, które sprawdzasz codziennie. Przyciemnienie w nocy działa przez wyjście PWM układu CH32V003.</p>\n<p>Opis powstał na podstawie dokumentacji i relacji użytkowników, samej płytki nie uruchamialiśmy.</p>"
+  },
+  "de": {
+   "title": "ESPHome auf dem Waveshare 4-Zoll-Panel V4.0: Pinbelegung und Startreihenfolge",
+   "desc": "CH32V003 und Display werden von ESPHome unterstützt. Welche Pins gelten, warum der Kaltstart scheitert und welche Forenrezepte überholt sind.",
+   "alt": "Touchpanel, Haus und Chip",
+   "html": "<p>Das ESP32-S3-Touch-LCD-4 ist als Wandpanel attraktiv, weil Display, Touch, RS485 und CAN auf 84 × 84 mm sitzen. Bis zum Sommer war V4.0 unter ESPHome allerdings Bastelarbeit. Inzwischen gehört der Treiber für den Hilfschip <a href=\"https://esphome.io/components/waveshare_io_ch32v003/\">CH32V003</a> zum Lieferumfang; ein im Dezember veröffentlichtes Projekt nennt ESPHome 2026.9.1 als ausreichend.</p>\n<h2>Belegung laut Hersteller</h2>\n<table><thead><tr><th>Funktion</th><th>Anschluss</th></tr></thead><tbody><tr><td>I2C</td><td>SDA GPIO15, SCL GPIO7</td></tr><tr><td>CH32V003</td><td>0x24</td></tr><tr><td>Uhr PCF85063</td><td>0x51</td></tr><tr><td>Touch-Reset, Display-Reset</td><td>CH32V003 Pin 1 und Pin 3</td></tr><tr><td>Einschalthaltung, Summer</td><td>CH32V003 Pin 5 und Pin 6</td></tr><tr><td>microSD</td><td>CLK GPIO2, CMD GPIO1, D0 GPIO4</td></tr><tr><td>RS485</td><td>TX GPIO44, RX GPIO43</td></tr><tr><td>CAN</td><td>TX GPIO6, RX GPIO0</td></tr></tbody></table>\n<p>Quelle ist das <a href=\"https://github.com/waveshareteam/ESP32-S3-Touch-LCD-4\">Waveshare-Repository</a>. Auffällig: Die Speicherkarte teilt sich GPIO1 und GPIO2 mit dem Konfigurationsbus des Displays. GPIO0 ist zugleich der BOOT-Pin. Ein CAN-Teilnehmer, der beim Einschalten sendet, könnte den Start stören, das sollte man vor dem Einbau ausprobieren.</p>\n<h2>Warum der Kaltstart scheitert</h2>\n<p>ESPHome initialisiert Komponenten nach Priorität. Kommt das Display vor dem CH32V003 an die Reihe, läuft sein Reset ins Leere. Nach einem Software-Neustart fällt das nicht auf, nach einem Stromausfall schon. Im <a href=\"https://community.home-assistant.io/t/waveshare-esp32-s3-lcd-touch-4/958693\">Home-Assistant-Forum</a> behebt setup_priority -50 beim Display das Problem.</p>\n<h2>Was man weglassen kann</h2>\n<ul><li>Externe Komponenten für CH32V003 aus älteren Beiträgen</li><li>Handgeschriebene RGB-Pins: Das Modell WAVESHARE-4-480x480 in <a href=\"https://esphome.io/components/display/mipi_rgb/\">mipi_rgb</a> enthält sie</li><li>LEDC-Ausgänge für die Beleuchtung. Gedimmt wird über den PWM-Kanal des CH32V003</li></ul>\n<h2>Vor der Montage prüfen</h2>\n<ol><li>Stromlos machen, zehn Sekunden warten, starten. Dreimal</li><li>WLAN-Empfang am geplanten Ort messen, denn die Antenne sitzt auf der Platine</li><li>Logger auf USB_SERIAL_JTAG stellen, falls RS485 gebraucht wird</li><li>Netzteil außerhalb der Displaynische unterbringen. Arbeiten an 230 V gehören in die Hand einer Elektrofachkraft</li></ol>\n<p>Diese Zusammenstellung beruht auf Dokumentation und Nutzerberichten. Einen eigenen Aufbau gab es nicht.</p>"
+  }
+ }
+}

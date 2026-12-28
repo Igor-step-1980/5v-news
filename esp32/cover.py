@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Draws covers for articles that have a "cover" field and no image file yet.
-"cover": {"kinds": ["satellite", "phone"], "label": "Direct to Cell"}   kinds: node chip satellite phone house tower battery solar chart antenna"""
+"cover": {"kinds": ["satellite", "phone"], "label": "Direct to Cell"}   kinds: node chip satellite phone house tower battery solar chart antenna panel"""
 import glob, hashlib, json, math, os, random
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
@@ -61,7 +61,14 @@ def antenna(d, x, y, c, r):
     d.rounded_rectangle([x - 16, y - 280, x + 16, y + 90], 16, fill=c); d.rectangle([x - 34, y + 90, x + 34, y + 125], fill=EDGE); d.line([(x, y + 125), (x, y + 210)], fill=EDGE, width=16)
     for i in (1, 2, 3):
         q = 60 + i * 55; d.arc([x - q, y - 100 - q, x + q, y - 100 + q], -32, 32, fill=c, width=7); d.arc([x - q, y - 100 - q, x + q, y - 100 + q], 148, 212, fill=c, width=7)
-KINDS = {f.__name__: f for f in (node, chip, satellite, phone, house, tower, battery, solar, chart, antenna)}
+def panel(d, x, y, c, r):
+    d.rounded_rectangle([x - 200, y - 200, x + 200, y + 200], 30, fill=DARK, outline=c, width=7)
+    lit = r.randint(0, 3)
+    for i in range(4):
+        a, b = x - 165 + (i % 2) * 172, y - 165 + (i // 2) * 172
+        d.rounded_rectangle([a, b, a + 158, b + 158], 20, fill=c if i == lit else EDGE)
+        d.ellipse([a + 24, b + 24, a + 58, b + 58], fill=DARK if i == lit else c); d.line([(a + 26, b + 118), (a + 112, b + 118)], fill=DARK, width=12)
+KINDS = {f.__name__: f for f in (node, chip, satellite, phone, house, tower, battery, solar, chart, antenna, panel)}
 
 def draw(slug, cover, out):
     r = random.Random(int(hashlib.sha1(slug.encode()).hexdigest()[:8], 16)); kinds = [k for k in cover.get('kinds', []) if k in KINDS][:3] or ['node']

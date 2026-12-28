@@ -1,6 +1,11 @@
 {
 "items": [
 {
+"f": "2026/12/waveshare-esp32-s3-touch-lcd-4-rev-3-vs-v4.json",
+"h": "51824ead0242b6b4",
+"t": 1798527600
+},
+{
 "f": "2026/12/ukraine-868-mhz-lora-rules-869-4-500-mw.json",
 "h": "757ade971dd0c12b",
 "t": 1798441200
@@ -18,6 +23,16 @@
 "f": "2026/12/heltec-v4-transmit-power-setting-28-dbm.json",
 "h": "40eabc0c13f3d82b",
 "t": 1798354800
+},
+{
+"f": "2026/12/esphome-waveshare-esp32-s3-touch-lcd-4-v4-wall-panel.json",
+"h": "be7e254a54b5120d",
+"t": 1798614000
+},
+{
+"f": "2026/12/esp32-s3-touch-panel-inverter-rs485-modbus-display.json",
+"h": "1a21be9c696e0564",
+"t": 1798700400
 }
 ]
 }

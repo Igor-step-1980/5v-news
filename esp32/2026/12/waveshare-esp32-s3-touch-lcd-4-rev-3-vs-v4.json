@@ -1,0 +1,73 @@
+{
+ "slug": "waveshare-esp32-s3-touch-lcd-4-rev-3-vs-v4",
+ "date": "2026-12-29",
+ "publish_at": "2026-12-29T09:00:00+02:00",
+ "image": "2026/12/waveshare-esp32-s3-touch-lcd-4-rev-3-vs-v4.webp",
+ "cover": {
+  "kinds": [
+   "panel",
+   "chip"
+  ],
+  "label": "ESP32-S3-Touch-LCD-4: Rev3.0 / V4.0"
+ },
+ "products": [],
+ "guides": [
+  "choose-board",
+  "pins",
+  "home-assistant"
+ ],
+ "sources": [
+  {
+   "title": "¡Esta pantalla tiene funciones increíbles!",
+   "url": "https://www.youtube.com/shorts/knPescLENvg",
+   "site": "YouTube, Cómo Lo Hice Inventor"
+  },
+  {
+   "title": "ESP32-S3-Touch-LCD-4 repository and V4.0 schematic",
+   "url": "https://github.com/waveshareteam/ESP32-S3-Touch-LCD-4",
+   "site": "Waveshare, GitHub"
+  },
+  {
+   "title": "ESP32-S3-Touch-LCD-4 FAQ",
+   "url": "https://docs.waveshare.com/ESP32-S3-Touch-LCD-4/FAQ",
+   "site": "Waveshare Docs"
+  },
+  {
+   "title": "ESP32-S3 4inch Display Development Board",
+   "url": "https://www.waveshare.com/esp32-s3-touch-lcd-4.htm",
+   "site": "Waveshare"
+  }
+ ],
+ "i18n": {
+  "en": {
+   "title": "ESP32-S3-Touch-LCD-4: the board in the viral Short is Rev3.0, shops describe V4.0",
+   "desc": "A 27-second video made the Waveshare 4-inch panel famous. Freeze it and you see an older revision, and its firmware will not start the new one.",
+   "alt": "Square touch panel next to an ESP32 chip",
+   "html": "<p>A <a href=\"https://www.youtube.com/shorts/knPescLENvg\">27-second Short</a> by the channel Cómo Lo Hice Inventor passed 400,000 views in two weeks. A square black screen, app icons, a finger swipe, a promise that any idea can become a project. Pause it around the twentieth second, when the back of the board fills the frame, and you can read two lines: ESP32-S3-Touch-LCD-4 and Rev3.0.</p>\n<p>That second line matters more than everything said in the voice-over. Waveshare's <a href=\"https://github.com/waveshareteam/ESP32-S3-Touch-LCD-4\">current repository</a> and schematic describe V4.0, where a different chip controls the screen.</p>\n<h2>What changed under the glass</h2>\n<table><thead><tr><th>Part</th><th>V1 to V3</th><th>V4.0</th></tr></thead><tbody><tr><td>Helper chip</td><td>TCA9554 at I2C address 0x20</td><td>CH32V003 at 0x24</td></tr><tr><td>Backlight</td><td>switched on or off</td><td>dimmed by the CH32V003</td></tr><tr><td>Screen and touch reset</td><td>through TCA9554</td><td>through CH32V003</td></tr><tr><td>Battery circuit</td><td>SW6106</td><td>different charger, voltage read by CH32V003</td></tr></tbody></table>\n<p>The panel, the ESP32-S3 with 16 MB flash and 8 MB PSRAM, and the 480 × 480 resolution stay the same. So the sketch compiles, uploads, and the screen stays black. Nothing is broken: the program is talking to a chip that is not there.</p>\n<h2>Find out which one you have</h2>\n<ul><li>Look under the display ribbon cable. Waveshare's <a href=\"https://docs.waveshare.com/ESP32-S3-Touch-LCD-4/FAQ\">FAQ</a> says no marking means V1.0, otherwise the revision is printed there</li><li>Run an I2C scan. An answer at 0x20 or at 0x24 settles it</li><li>Do both. One owner documented a board he calls V4 that answers at 0x20, so the label alone is not proof</li></ul>\n<h2>About those icons</h2>\n<p>The launcher in the video looks like a tablet system. A calculator, a drawing pad, Simple Conf and SquareLine are the contents of ESP-Brookesia Phone, a demo Waveshare supplies with source code. It is a good first test of the screen and touch. Your heating control or inverter page is still yours to write, in LVGL or ESPHome.</p>\n<h2>Is it worth buying?</h2>\n<p>Yes, if you want Wi-Fi, a touchscreen, RS485 and CAN on one board and do not need spare pins: one published pinout for V4.0 lists a single free GPIO. The manufacturer's page shows $25.99 to $32.99 depending on the version, before shipping. The cheaper one has no touch, so read the option name twice. Ask the seller for a photo of the back.</p>"
+  },
+  "uk": {
+   "title": "Екран ESP32 з вірусного відео: як не купити плату, для якої не підійде прошивка",
+   "desc": "У ролику про Waveshare ESP32-S3-Touch-LCD-4 видно ревізію 3.0, а виробник описує вже 4.0. Пояснюємо різницю та що спитати у продавця.",
+   "alt": "Квадратна сенсорна панель і чип ESP32",
+   "html": "<p>«Дивись, це не планшет». Так починається <a href=\"https://www.youtube.com/shorts/knPescLENvg\">короткий ролик</a>, який за два тижні подивилися понад 400 тисяч разів. Автор показує плату Waveshare ESP32-S3-Touch-LCD-4 і каже, що почати дуже легко. Легко, якщо прошивка написана саме для вашої ревізії.</p>\n<h2>Що спитати у продавця</h2>\n<ol><li>Фото зворотного боку. Під шлейфом екрана надруковано ревізію. Якщо там порожньо, це V1.0, так пояснює <a href=\"https://docs.waveshare.com/ESP32-S3-Touch-LCD-4/FAQ\">виробник</a></li><li>Чи є сенсор. Модель без слова Touch має такий самий екран, але на дотик не реагує</li><li>Чи є в комплекті зелені клемники. Їх має бути два: для проводів ззаду і для проводів знизу</li></ol>\n<p>На платі з відео стоїть напис Rev3.0. У <a href=\"https://github.com/waveshareteam/ESP32-S3-Touch-LCD-4\">репозиторії Waveshare</a> зараз описано V4.0.</p>\n<h2>Чому це не дрібниця</h2>\n<p>Підсвіткою, скиданням екрана та сенсора керує не сам ESP32, а допоміжна мікросхема. До третьої ревізії це TCA9554 з адресою 0x20. У четвертій її місце зайняв CH32V003 з адресою 0x24. Програма зі старого уроку завантажиться без помилок, а екран лишиться темним. Легко вирішити, що прислали брак, хоча плата справна.</p>\n<p>Якщо плата вже у вас, запустіть сканер I2C. Він покаже, хто відповідає: 0x20 чи 0x24. Напису довіряйте, але перевіряйте: один власник описав плату, яку вважає четвертою версією, а відповідає вона за старою адресою.</p>\n<h2>Що насправді показано на екрані</h2>\n<p>Іконки калькулятора та малювання належать до демонстрації ESP-Brookesia Phone. Її код відкритий, це зручна перша перевірка. Сторінку з даними інвертора чи котла доведеться робити самому.</p>\n<h2>Кому брати</h2>\n<table><thead><tr><th>Завдання</th><th>Чи підходить</th></tr></thead><tbody><tr><td>Пульт для Home Assistant</td><td>так, але спершу з'ясуйте ревізію</td></tr><tr><td>Читання інвертора через RS485</td><td>так, інтерфейс уже на платі</td></tr><tr><td>Кнопки, реле та датчики напряму</td><td>ні, вільних виводів майже немає</td></tr><tr><td>Готовий планшет без програмування</td><td>ні</td></tr></tbody></table>\n<p>Ціна на сайті виробника від 25,99 до 32,99 долара залежно від версії, доставка окремо.</p>"
+  },
+  "ru": {
+   "title": "Умный дисплей на ESP32 из ролика: что в нём правда, а о чём автор промолчал",
+   "desc": "Разбираем 27 секунд видео о Waveshare ESP32-S3-Touch-LCD-4: ревизия 3.0 в кадре, чужая демонстрация на экране и почему урок может не сработать.",
+   "alt": "Квадратный дисплей с плитками и чип ESP32",
+   "html": "<p><a href=\"https://www.youtube.com/shorts/knPescLENvg\">Ролик</a> набрал больше 400 тысяч просмотров: распаковка, зелёный клеммник, плавное меню. Мы остановили его по кадрам и сверили сказанное с документацией.</p>\n<table><thead><tr><th>Что говорят</th><th>Что выходит на деле</th></tr></thead><tbody><tr><td>Это не планшет, а экран, который программируешь сам</td><td>Верно. Внутри ESP32-S3, 16 МБ flash и 8 МБ PSRAM</td></tr><tr><td>Есть сенсор, Wi-Fi и Bluetooth</td><td>Верно. Bluetooth только BLE, наушники к нему не подключить</td></tr><tr><td>Работает плавно</td><td>В кадре похоже на то. Это готовая демонстрация ESP-Brookesia Phone, а не программа автора ролика</td></tr><tr><td>Начать легко</td><td>Зависит от ревизии платы</td></tr></tbody></table>\n<h2>Надпись, которую видно одну секунду</h2>\n<p>Когда камера показывает плату сзади, рядом со шлейфом читается Rev3.0. Сам производитель в <a href=\"https://github.com/waveshareteam/ESP32-S3-Touch-LCD-4\">своём репозитории</a> уже ведёт V4.0. Разница внутри: микросхему TCA9554, которая включала подсветку и сбрасывала экран, заменили на CH32V003. Адрес на шине I2C тоже другой, 0x24 вместо 0x20.</p>\n<p>Отсюда типичная история. Человек берёт урок для третьей ревизии, получает четвёртую, прошивка загружается, экран чёрный. Плата исправна, просто ей отдают команды по чужому адресу.</p>\n<h2>Плюс, о котором в видео ни слова</h2>\n<p>На зелёный клеммник выведены I2C, CAN, RS485 и вход питания. На плате из ролика рядом с ним напечатано DC 7-36V. То есть экран можно питать от аккумулятора 12 или 24 В и читать по проводу инвертор или счётчик, без отдельного модуля RS485.</p>\n<h2>Минус, о котором тоже молчат</h2>\n<p>Почти все выводы процессора заняты экраном. В одной из опубликованных распиновок V4.0 свободным назван только GPIO16. Реле и датчики придётся подключать через I2C, RS485 или по сети.</p>\n<h2>Проверка перед первой прошивкой</h2>\n<ul><li>Прочитать ревизию под шлейфом. Пусто означает V1.0</li><li>Запустить сканер I2C и записать адреса</li><li>Брать пример из репозитория под свою версию, а не первый урок из поиска</li><li>Не прикручивать экран винтами вплотную: по словам <a href=\"https://docs.waveshare.com/ESP32-S3-Touch-LCD-4/FAQ\">Waveshare</a>, от нажима появляются разводы</li></ul>"
+  },
+  "pl": {
+   "title": "Waveshare ESP32-S3-Touch-LCD-4 z filmu: Rev3.0 czy V4.0? Sprawdź przed zakupem",
+   "desc": "Popularny film pokazuje płytkę w wersji 3.0. Nowsza V4.0 ma inny układ sterujący ekranem, więc stare przykłady nie zadziałają. Jak je odróżnić.",
+   "alt": "Kwadratowy panel dotykowy i układ ESP32",
+   "html": "<p>Ekran działa, dotyk działa, a po wgraniu przykładu z internetu robi się czarno. Najczęstszy powód przy tej płytce to nie uszkodzenie, tylko numer wersji.</p>\n<p>Dobrze to widać na <a href=\"https://www.youtube.com/shorts/knPescLENvg\">krótkim filmie</a>, który w dwa tygodnie zebrał ponad 400 tysięcy wyświetleń. Autor zachwala programowalny ekran firmy Waveshare, a na tylnej stronie płytki przez chwilę widać napis Rev3.0. Tymczasem <a href=\"https://github.com/waveshareteam/ESP32-S3-Touch-LCD-4\">repozytorium producenta</a> dotyczy już V4.0.</p>\n<h2>Trzy różnice, które psują gotowe projekty</h2>\n<ul><li>Układ pomocniczy: wcześniej TCA9554 pod adresem 0x20, teraz CH32V003 pod adresem 0x24</li><li>Podświetlenie: wcześniej tylko włącz i wyłącz, w V4.0 regulowane przez CH32V003</li><li>Zasilanie z akumulatora: w V1 do V3 pracuje SW6106, który przy małym obciążeniu potrafi sam wyłączyć płytkę</li></ul>\n<h2>Jak rozpoznać wersję</h2>\n<p>Numer jest pod taśmą ekranu, a jego brak oznacza V1.0, co potwierdza <a href=\"https://docs.waveshare.com/ESP32-S3-Touch-LCD-4/FAQ\">FAQ producenta</a>. Dla pewności uruchom skaner I2C. Znamy opis egzemplarza, który właściciel uważa za V4, choć odpowiada pod starym adresem 0x20.</p>\n<h2>Która z podobnych płytek</h2>\n<table><thead><tr><th>Model</th><th>Ekran</th><th>Co ją wyróżnia</th></tr></thead><tbody><tr><td>ESP32-S3-LCD-4</td><td>480 × 480</td><td>bez dotyku</td></tr><tr><td>ESP32-S3-Touch-LCD-4</td><td>480 × 480</td><td>dotyk, RS485, CAN, zaciski śrubowe</td></tr><tr><td>ESP32-S3-Touch-LCD-4B</td><td>480 × 480</td><td>obudowa do puszki 86 mm, dźwięk, inna elektronika</td></tr><tr><td>ESP32-S3-Touch-LCD-4.3B</td><td>800 × 480</td><td>dodatkowo izolowane wejścia i wyjścia</td></tr></tbody></table>\n<p>Uwaga na 4B: nazwa różni się jedną literą, ale programy nie są zamienne. Puszka 86 mm to standard chiński, więc w typowej polskiej puszce 60 mm nie zmieści się bez przeróbek.</p>\n<h2>Ile to kosztuje</h2>\n<p>U producenta od 25,99 do 32,99 dolara bez wysyłki. W niemieckim sklepie BerryBase widzieliśmy 49,90 euro, za to bez czekania na paczkę z Chin. Zapytaj sprzedawcę o zdjęcie tyłu płytki, bo opis aukcji rzadko podaje wersję.</p>"
+  },
+  "de": {
+   "title": "Waveshare 4-Zoll-Touchpanel mit ESP32-S3: Warum Beispiele auf V4.0 dunkel bleiben",
+   "desc": "Im viralen Video steckt Rev3.0, Waveshare dokumentiert inzwischen V4.0. Ein anderer Hilfschip steuert das Display. So erkennt man die Version.",
+   "alt": "Quadratisches Touchpanel neben einem ESP32-Chip",
+   "html": "<p>Kurz vorweg: Wer das ESP32-S3-Touch-LCD-4 kauft, sollte die Revision kennen, bevor er Code sucht. Bis V3 schaltet ein TCA9554 (I2C-Adresse 0x20) Hintergrundbeleuchtung und Reset-Leitungen. In V4.0 übernimmt das ein CH32V003 (0x24). Firmware für die eine Fassung bringt die andere nicht zum Leuchten.</p>\n<p>Anlass ist ein <a href=\"https://www.youtube.com/shorts/knPescLENvg\">Kurzvideo</a> mit über 400.000 Aufrufen. Dort wird das Panel als Einstieg in die eigene Hausautomation gezeigt. Auf der Rückseite steht für einen Moment Rev3.0. Das <a href=\"https://github.com/waveshareteam/ESP32-S3-Touch-LCD-4\">Repository des Herstellers</a> behandelt dagegen V4.0.</p>\n<h2>Was die Platine mitbringt</h2>\n<table><thead><tr><th>Merkmal</th><th>Angabe</th></tr></thead><tbody><tr><td>Prozessor</td><td>ESP32-S3, 16 MB Flash, 8 MB PSRAM</td></tr><tr><td>Display</td><td>4 Zoll IPS, 480 × 480, Touch mit GT911</td></tr><tr><td>Schnittstellen</td><td>RS485, CAN, I2C, microSD, USB-C</td></tr><tr><td>Versorgung</td><td>USB-C, Lithium-Zelle 3,7 V oder Gleichspannung über Klemme</td></tr><tr><td>Maße</td><td>84,2 × 84,2 mm in der Touch-Ausführung</td></tr></tbody></table>\n<p>Bei der Klemmenspannung widersprechen sich die Quellen. Die Produktseite nennt 7 bis 36 V, der Schaltplan zu V4.0 vermerkt 5 bis 36 V. Wir würden mit 7 V als Untergrenze planen.</p>\n<h2>Revision bestimmen</h2>\n<p>Unter dem Displaykabel ist sie aufgedruckt. Fehlt der Aufdruck, handelt es sich laut <a href=\"https://docs.waveshare.com/ESP32-S3-Touch-LCD-4/FAQ\">FAQ</a> um V1.0. Ein I2C-Scan schafft Klarheit, denn im Netz ist mindestens eine als V4 bezeichnete Platine beschrieben, die sich unter 0x20 meldet.</p>\n<h2>Drei Hinweise aus der FAQ</h2>\n<ul><li>Nicht an Schnellladegeräte hängen: Für die Schaltung mit SW6106 beschreibt Waveshare den Fall, dass eine hochgeregelte USB-Spannung die Schutzdiode zerstört. Ein einfaches 5-V-Netzteil vermeidet das</li><li>Panel nicht verschrauben, bis es spannt. Druck erzeugt sichtbare Wellen im Bild, empfohlen wird Kleben</li><li>Display und Rückplatte nicht trennen, sie sind verklebt</li></ul>\n<h2>Einordnung</h2>\n<p>Die flüssige Oberfläche im Video ist die mitgelieferte Demo ESP-Brookesia Phone. Sie zeigt, was die Hardware kann, ersetzt aber keine eigene Anwendung. BerryBase führt das Modell für 49,90 Euro, Waveshare selbst nennt 25,99 bis 32,99 Dollar zuzüglich Versand und Einfuhr.</p>"
+  }
+ }
+}

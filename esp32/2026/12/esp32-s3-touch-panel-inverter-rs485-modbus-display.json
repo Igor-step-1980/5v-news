@@ -1,0 +1,89 @@
+{
+ "slug": "esp32-s3-touch-panel-inverter-rs485-modbus-display",
+ "date": "2026-12-31",
+ "publish_at": "2026-12-31T09:00:00+02:00",
+ "image": "2026/12/esp32-s3-touch-panel-inverter-rs485-modbus-display.webp",
+ "cover": {
+  "kinds": [
+   "panel",
+   "battery",
+   "solar"
+  ],
+  "label": "RS485 + Modbus + ESP32-S3"
+ },
+ "products": [],
+ "guides": [
+  "deye",
+  "blackout-kit",
+  "home-assistant"
+ ],
+ "sources": [
+  {
+   "title": "ESP32-S3 4inch Display Development Board",
+   "url": "https://www.waveshare.com/esp32-s3-touch-lcd-4.htm",
+   "site": "Waveshare"
+  },
+  {
+   "title": "Hardware reference, ESP32-S3-Touch-LCD-4 V4.0",
+   "url": "https://github.com/waveshareteam/ESP32-S3-Touch-LCD-4",
+   "site": "Waveshare, GitHub"
+  },
+  {
+   "title": "ESP32-S3-Touch-LCD-4 FAQ",
+   "url": "https://docs.waveshare.com/ESP32-S3-Touch-LCD-4/FAQ",
+   "site": "Waveshare Docs"
+  },
+  {
+   "title": "Modbus Controller",
+   "url": "https://esphome.io/components/modbus_controller/",
+   "site": "ESPHome"
+  },
+  {
+   "title": "ESPHome for Deye",
+   "url": "https://github.com/klatremis/esphome-for-deye/",
+   "site": "GitHub"
+  },
+  {
+   "title": "Deye RS232 Modbus protocol reader",
+   "url": "https://forum.arduino.cc/t/deye-rs232-modbus-protocol-reader/1446504",
+   "site": "Arduino Forum"
+  },
+  {
+   "title": "¡Esta pantalla tiene funciones increíbles!",
+   "url": "https://www.youtube.com/shorts/knPescLENvg",
+   "site": "YouTube, Cómo Lo Hice Inventor"
+  }
+ ],
+ "i18n": {
+  "en": {
+   "title": "Inverter display on ESP32-S3 with RS485: battery level on the wall without the cloud",
+   "desc": "A 4-inch Waveshare panel can read a hybrid inverter over two wires. What to check about voltage, termination and ports before you connect it.",
+   "alt": "Touch panel next to a battery and solar panel",
+   "html": "<p>During an outage the inverter usually hangs in the garage and its app wants the internet. A touchscreen in the hallway that asks the inverter directly solves both problems. The Waveshare ESP32-S3-Touch-LCD-4 is a candidate because an RS485 transceiver and screw terminals are already on it.</p>\n<h2>The numbers that decide the wiring</h2>\n<table><thead><tr><th>Battery</th><th>Full charge, LiFePO4</th><th>Straight to the panel?</th></tr></thead><tbody><tr><td>12 V, 4 cells</td><td>14.6 V</td><td>yes, through a fuse</td></tr><tr><td>24 V, 8 cells</td><td>29.2 V</td><td>yes, through a fuse</td></tr><tr><td>48 V, 16 cells</td><td>58.4 V</td><td>no, the input ends at 36 V</td></tr></tbody></table>\n<p>With a 48 V bank use a step-down converter rated for at least 75 V input. Waveshare's <a href=\"https://www.waveshare.com/esp32-s3-touch-lcd-4.htm\">product page</a> gives 7 to 36 V for the terminals.</p>\n<h2>The data side</h2>\n<p>Two wires, A and B, go to the inverter's Modbus port. ESPHome's <a href=\"https://esphome.io/components/modbus_controller/\">modbus_controller</a> polls the registers, and LVGL draws them on the same chip. No server is required. For Deye there are ready register lists: <a href=\"https://github.com/klatremis/esphome-for-deye/\">one for three-phase low-voltage models</a> and <a href=\"https://github.com/Lewa-Reka/esphome-deye-inverter\">another general project</a>. On V4.0 the transmitter is GPIO44, the receiver GPIO43, and no direction pin is defined in Waveshare's example.</p>\n<h2>Before blaming the code</h2>\n<ul><li>Not every inverter has the port. An owner of a SUN-5K-SG03LP1 <a href=\"https://forum.arduino.cc/t/deye-rs232-modbus-protocol-reader/1446504\">reported</a> that his unit simply lacks the RS485 connector shown in the manual</li><li>No reply at all: swap A and B, then check address and speed in the Modbus document for your model</li><li>Replies with errors: the 120 ohm termination on the panel is on by default. Leave it on only if the panel sits at the end of the line</li><li>Do not share one port between two masters. If a logger already polls it, the answers collide</li></ul>\n<h2>Read first, write later</h2>\n<p>Start with sensors only. A wrong value written to a charge register can damage the battery. One Deye project also <a href=\"https://github.com/Bingo2023/esphome-for-deye\">warns</a> that an ESP32 powered from the inverter cannot switch it back on after a remote shutdown.</p>\n<p>Work on battery terminals with the inverter off and an insulated tool: a LiFePO4 short circuit gives hundreds of amps. This is a plan based on documentation; we have not wired this pair together.</p>"
+  },
+  "uk": {
+   "title": "Екран для інвертора на ESP32: заряд і споживання видно без інтернету та хмари Deye",
+   "desc": "Панель Waveshare 4\" має RS485 і вхід до 36 В. Як під'єднати її до інвертора, чому не можна живити від 48 В і що перевірити, коли даних немає.",
+   "alt": "Сенсорна панель, акумулятор і сонячна батарея",
+   "html": "<p>Світло зникло, мобільний інтернет ледь дихає, застосунок інвертора крутить коліщатко. А питання просте: скільки ще протягнемо? Інвертор це знає, і спитати його можна напряму, двома дротами.</p>\n<h2>Що для цього треба</h2>\n<ul><li>Плата Waveshare ESP32-S3-Touch-LCD-4. RS485 на ній уже є, окремий модуль не потрібен</li><li>Скручена пара, підійде пара з мережевого кабелю</li><li>Запобіжник на 1 А біля акумулятора</li><li>Документ Modbus для вашої моделі інвертора</li></ul>\n<h2>Живлення: головна небезпека</h2>\n<p>Вхід плати розрахований на 7–36 В, це дані <a href=\"https://www.waveshare.com/esp32-s3-touch-lcd-4.htm\">виробника</a>. Збірка LiFePO4 на 12 В у повному заряді дає 14,6 В, на 24 В дає 29,2 В. Обидві вкладаються. А от система на 48 В заряджається до 58,4 В і спалить плату. Для неї ставте понижувальний перетворювач із входом не менше 75 В.</p>\n<h2>Дані</h2>\n<p>A до A, B до B. ESPHome опитує регістри через <a href=\"https://esphome.io/components/modbus_controller/\">modbus_controller</a> і малює їх на цьому ж екрані. Сервер не потрібен узагалі. Списки регістрів Deye вже зібрали інші: є проєкт для <a href=\"https://github.com/klatremis/esphome-for-deye/\">трифазних низьковольтних моделей</a> і <a href=\"https://github.com/Lewa-Reka/esphome-deye-inverter\">загальний</a>.</p>\n<h2>Даних немає. Куди дивитися</h2>\n<table><thead><tr><th>Ознака</th><th>Що зробити</th></tr></thead><tbody><tr><td>Повна тиша</td><td>поміняти місцями A і B</td></tr><tr><td>Досі тиша</td><td>перевірити адресу та швидкість у документі до інвертора</td></tr><tr><td>Відповіді з помилками</td><td>глянути на перемикач 120 Ом, він увімкнений із заводу і потрібен лише на кінці лінії</td></tr><tr><td>Роз'єму немає</td><td>буває й так: власник SUN-5K-SG03LP1 <a href=\"https://forum.arduino.cc/t/deye-rs232-modbus-protocol-reader/1446504\">писав</a>, що в нього RS485 не встановлено</td></tr><tr><td>Працювало й перестало</td><td>на тій самій лінії з'явився другий пристрій, що опитує інвертор</td></tr></tbody></table>\n<h2>Що показувати</h2>\n<p>Заряд великими цифрами. Нижче потужність навантаження і чи є мережа. Години автономності рахуйте обережно: число стрибатиме щоразу, коли вмикається чайник, тому усереднюйте споживання хоча б за десять хвилин.</p>\n<h2>Не поспішайте керувати</h2>\n<p>Перші тижні хай екран лише читає. Помилковий запис у регістр заряду може зіпсувати акумулятор. Клеми LiFePO4 під час роботи закривайте ізоляцією: коротке замикання дає сотні ампер. Силову частину інвертора не чіпайте.</p>\n<p>Це схема за документацією, саме таку пару ми не збирали.</p>"
+  },
+  "ru": {
+   "title": "Дисплей для инвертора на ESP32-S3: заряд батареи на стене, когда нет интернета",
+   "desc": "История одной идеи: экран из ролика, два провода RS485 и инвертор в гараже. Где можно сжечь плату и почему Modbus может не ответить.",
+   "alt": "Сенсорная панель, батарея и солнечная панель",
+   "html": "<p>Инвертор висит в гараже. Заряд смотрят в приложении, приложение ходит в облако, а облако недоступно ровно тогда, когда отключили свет. Знакомая схема. В <a href=\"https://www.youtube.com/shorts/knPescLENvg\">популярном ролике</a> с экраном Waveshare про инверторы не говорят, но нужная деталь в кадре есть: на клеммнике подписаны RS485 и питание постоянным током.</p>\n<h2>Кто с кем разговаривает</h2>\n<p>Инвертор отдаёт данные по Modbus. ESP32-S3 на обратной стороне экрана их запрашивает и сам же рисует. Ни Wi-Fi, ни Home Assistant для этого не обязательны, хотя передать туда копию данных можно. В ESPHome опросом занимается <a href=\"https://esphome.io/components/modbus_controller/\">modbus_controller</a>.</p>\n<p>Регистры Deye искать с нуля не нужно. Для трёхфазных низковольтных моделей есть <a href=\"https://github.com/klatremis/esphome-for-deye/\">один проект</a>, для других <a href=\"https://github.com/Lewa-Reka/esphome-deye-inverter\">второй</a>. Совпадение с вашей моделью проверяйте по документу производителя: таблицы у серий различаются.</p>\n<h2>Где горят платы</h2>\n<p>Вход питания рассчитан на 7–36 В.</p>\n<ul><li>Батарея 12 В, четыре ячейки LiFePO4: до 14,6 В, можно</li><li>Батарея 24 В, восемь ячеек: до 29,2 В, можно</li><li>Батарея 48 В, шестнадцать ячеек: до 58,4 В, нельзя. Нужен понижающий преобразователь со входом от 75 В</li></ul>\n<p>Предохранитель ставят у самой батареи, а не возле экрана. Он защищает провод.</p>\n<h2>Ловушка старых ревизий</h2>\n<p>На V1–V3 с питанием от клемм без литиевой батареи перестают определяться устройства на I2C, и сенсор не реагирует. Waveshare сама описывает это в <a href=\"https://docs.waveshare.com/ESP32-S3-Touch-LCD-4/FAQ\">FAQ</a> и советует подключить аккумулятор 3,7 В. Если экран берётся именно под питание 12 или 24 В, ищите V4.0.</p>\n<h2>Modbus молчит</h2>\n<ol><li>Поменять A и B местами. Обозначения у производителей не совпадают, и вреда от этого не будет</li><li>Сверить адрес и скорость</li><li>Убедиться, что порт вообще есть. Владелец SUN-5K-SG03LP1 <a href=\"https://forum.arduino.cc/t/deye-rs232-modbus-protocol-reader/1446504\">обнаружил</a>, что на его инверторе разъём RS485 из инструкции не установлен</li><li>Проверить переключатель 120 Ом на плате: он включён с завода, а нужен только на конце линии</li><li>Перевести журнал ESPHome на USB, иначе он займёт выводы RS485</li></ol>\n<h2>Чтение и запись</h2>\n<p>Начните с чтения. Команда в неверный регистр способна поменять ток заряда. И ещё одно наблюдение из <a href=\"https://github.com/Bingo2023/esphome-for-deye\">чужого проекта</a>: если ESP32 питается от самого инвертора и выключит его, включить обратно будет некому.</p>\n<p>Мы описали схему по документации и на реальном инверторе её не испытывали. Клеммы батареи во время работ изолируйте, ток короткого замыкания LiFePO4 измеряется сотнями ампер.</p>"
+  },
+  "pl": {
+   "title": "Wyświetlacz do falownika na ESP32-S3: RS485, Modbus i pytania przed podłączeniem",
+   "desc": "Czy panel Waveshare odczyta falownik hybrydowy bez chmury? Odpowiadamy na pytania o napięcie, port, terminator i bezpieczny odczyt danych.",
+   "alt": "Panel dotykowy, akumulator i panel słoneczny",
+   "html": "<p>Aplikacja producenta pokazuje dane z opóźnieniem i tylko z internetem. Ekran na ścianie może pytać falownik bezpośrednio. Poniżej pytania, które warto zadać sobie przed zakupem płytki Waveshare ESP32-S3-Touch-LCD-4.</p>\n<h2>Czy potrzebny jest dodatkowy moduł RS485?</h2>\n<p>Nie. Nadajnik SP3485 i zaciski śrubowe są na płytce. Nie zakładaj jednak, że jest izolowany galwanicznie: schemat opisuje zwykły interfejs. Przy długim kablu między budynkami lepszy będzie zewnętrzny konwerter z izolacją.</p>\n<h2>Czy mój falownik ma odpowiedni port?</h2>\n<p>To trzeba sprawdzić na obudowie, nie w folderze. Właściciel Deye SUN-5K-SG03LP1 <a href=\"https://forum.arduino.cc/t/deye-rs232-modbus-protocol-reader/1446504\">opisał</a>, że w jego egzemplarzu złącza RS485 z instrukcji po prostu nie ma. Operator sieci i gwarancja to osobna sprawa: sam odczyt niczego nie zmienia, ale zmiana nastaw sieciowych na własną rękę jest niedopuszczalna.</p>\n<h2>Skąd wziąć rejestry?</h2>\n<p>Dla Deye istnieją gotowe konfiguracje ESPHome: <a href=\"https://github.com/Lewa-Reka/esphome-deye-inverter\">projekt z opisem podłączenia</a> oraz <a href=\"https://github.com/klatremis/esphome-for-deye/\">wersja dla modeli trójfazowych niskonapięciowych</a>. Odpytywaniem zajmuje się <a href=\"https://esphome.io/components/modbus_controller/\">modbus_controller</a>. W V4.0 ustaw TX na GPIO44 i RX na GPIO43.</p>\n<h2>Czym zasilić ekran?</h2>\n<table><thead><tr><th>Źródło</th><th>Ocena</th></tr></thead><tbody><tr><td>Zasilacz USB 5 V</td><td>najprościej, lecz musi mieć podtrzymanie</td></tr><tr><td>Akumulator 12 V lub 24 V</td><td>tak, przez bezpiecznik, do 29,2 V przy 8 ogniwach LiFePO4</td></tr><tr><td>Akumulator 48 V</td><td>nie bezpośrednio, pełny ma 58,4 V, a wejście kończy się na 36 V</td></tr><tr><td>Wyjście pomocnicze falownika</td><td>możliwe, ale po zdalnym wyłączeniu ekran zgaśnie razem z nim</td></tr></tbody></table>\n<p>O ostatnim przypadku <a href=\"https://github.com/Bingo2023/esphome-for-deye\">ostrzega</a> autor jednego z projektów dla Deye.</p>\n<h2>Dlaczego odpowiedzi są pełne błędów?</h2>\n<p>Zacznij od rezystora 120 omów. Na płytce jest domyślnie włączony, a powinien pracować tylko na końcach linii. Potem sprawdź prędkość i to, czy inny rejestrator nie odpytuje tego samego portu.</p>\n<h2>Od czego zacząć na ekranie?</h2>\n<p>Od stanu naładowania, mocy z paneli i poboru domu. Przy rozliczeniu godzinowym przydatny będzie też kierunek przepływu z siecią, bo podpowie, kiedy włączyć pralkę.</p>\n<p>Nie testowaliśmy tego zestawu, opieramy się na dokumentacji. Połączenia przy akumulatorze wykonuj przy wyłączonym falowniku, a część 230 V zostaw osobie z uprawnieniami.</p>"
+  },
+  "de": {
+   "title": "Speicherstand ohne Cloud: ESP32-S3-Panel per RS485 am Hybrid-Wechselrichter",
+   "desc": "Das Waveshare 4-Zoll-Panel bringt RS485 mit. Checkliste zu Versorgung, Terminierung und Modbus, dazu Fälle, in denen es nicht funktioniert.",
+   "alt": "Touchpanel, Batterie und Solarmodul",
+   "html": "<p>Wann lohnt sich das? Wenn der Wechselrichter einen zugänglichen Modbus-Anschluss hat und die Anzeige auch bei Internetausfall laufen soll. Wann nicht? Wenn der Port bereits von einem Energiemanager oder Datenlogger belegt ist, denn an einer Modbus-RTU-Leitung fragt nur ein Gerät ab.</p>\n<h2>Checkliste Anschluss</h2>\n<ul><li>Port vorhanden? Ein Besitzer eines SUN-5K-SG03LP1 <a href=\"https://forum.arduino.cc/t/deye-rs232-modbus-protocol-reader/1446504\">berichtet</a>, dass die im Handbuch gezeigte RS485-Buchse bei ihm nicht bestückt ist</li><li>Registerliste zum Modell beschafft? Für dreiphasige Deye-Geräte mit Niedervoltspeicher gibt es ein <a href=\"https://github.com/klatremis/esphome-for-deye/\">ESPHome-Projekt</a>, daneben eine <a href=\"https://github.com/Lewa-Reka/esphome-deye-inverter\">allgemeinere Variante</a></li><li>Terminierung geklärt? Die 120 Ohm auf dem Panel sind ab Werk zugeschaltet. Sitzt es mitten in der Leitung, müssen sie weg</li><li>Potentialtrennung nötig? Der SP3485 auf der Platine ist nicht isoliert. Bei langen Leitungen oder getrennten Erdungen gehört ein isolierter Wandler dazwischen</li></ul>\n<h2>Checkliste Versorgung</h2>\n<table><thead><tr><th>Quelle</th><th>Bewertung</th></tr></thead><tbody><tr><td>USB-Netzteil 5 V an der Notstromseite</td><td>unkompliziert</td></tr><tr><td>LiFePO4 mit 8 Zellen</td><td>voll 29,2 V, innerhalb der Grenze von 36 V</td></tr><tr><td>LiFePO4 mit 16 Zellen</td><td>voll 58,4 V, nur über Abwärtswandler</td></tr><tr><td>Hochvoltspeicher</td><td>Finger weg, lebensgefährliche Gleichspannung</td></tr></tbody></table>\n<p>Die Grenze von 36 V nennt <a href=\"https://www.waveshare.com/esp32-s3-touch-lcd-4.htm\">Waveshare</a>. Eine Sicherung sitzt direkt am Akku, nicht erst am Panel.</p>\n<h2>Software in drei Schichten</h2>\n<p>UART auf GPIO44 (Senden) und GPIO43 (Empfangen) bei V4.0, darüber Modbus, darüber der <a href=\"https://esphome.io/components/modbus_controller/\">modbus_controller</a> von ESPHome mit den einzelnen Registern. Die Anzeige läuft mit LVGL auf demselben Chip. Damit funktioniert sie auch, wenn Home Assistant gerade neu startet. Der Logger muss auf USB umgestellt werden, weil RS485 die üblichen UART-Pins belegt.</p>\n<h2>Lesen ja, Schreiben mit Bedacht</h2>\n<p>Ladeströme, Entladegrenzen und Netzparameter liegen oft in benachbarten Registern. Netzparameter sind Sache des Installateurs und des Netzbetreibers, sie gehören nicht auf ein selbst gebautes Panel. Ein Projekt weist außerdem <a href=\"https://github.com/Bingo2023/esphome-for-deye\">darauf hin</a>, dass ein vom Wechselrichter gespeister ESP32 diesen nach dem Abschalten nicht wieder einschalten kann.</p>\n<h2>Was wir nicht wissen</h2>\n<p>Zur Stromaufnahme des Panels fanden wir bei Waveshare keine Angabe. Wer es dauerhaft am Speicher betreibt, sollte selbst messen und die Beleuchtung nachts dimmen. Den beschriebenen Aufbau haben wir aus Dokumentation abgeleitet und nicht selbst betrieben.</p>"
+  }
+ }
+}
