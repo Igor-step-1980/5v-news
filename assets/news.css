@@ -54,7 +54,7 @@ body:has(.ast-sticky-add-to-cart.bottom) .fvsf-ft{padding-bottom:140px}
 .fvn-sub.is-compact{grid-column:1/-1;width:100%;box-sizing:border-box}
 
 /* ---------- 1.1.6: розділ новин — картки з прев'ю ---------- */
-.category-novyny-elektroniky .site-main>.ast-row>article{display:none!important}
+.category-novyny-elektroniky .site-main>.ast-row:has(>.fvn-grid)>article{display:none!important}
 .category-novyny-elektroniky .site-main>.ast-row{display:block;margin:0}
 .fvn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:22px 0 10px;width:100%}
 .fvn-gc{display:flex;flex-direction:column;background:#fff;border:1px solid #e5e7eb;border-radius:16px;overflow:hidden;text-decoration:none!important;color:#111827!important;transition:box-shadow .2s,transform .2s}

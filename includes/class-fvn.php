@@ -442,17 +442,21 @@ class FVN {
 	/** Форма підписки над списком новин (не через опис рубрики — тема вирізає з нього поля форми). */
 	public static function cat_form( $q ) {
 		static $done = false;
-		if ( $done || ! $q->is_main_query() || ! is_category( self::cat_id() ) || is_paged() ) {
+		if ( $done || ! $q->is_main_query() || ! is_category( self::cat_id() ) ) {
 			return;
 		}
 		$done = true;
-		echo FVN_Mail::form( array( 'src' => 'category', 'compact' => 1 ) ); // phpcs:ignore
-		// Власна сітка карток (тема не показує ні дату, ні анонс): перша новина — велика, решта — по три в ряд.
+		$paged = is_paged();
+		if ( ! $paged ) {
+			echo FVN_Mail::form( array( 'src' => 'category', 'compact' => 1 ) ); // phpcs:ignore
+		}
+		// Власна сітка карток (тема не показує ні дату, ні анонс): перша новина — велика (лише на першій сторінці), решта — по три в ряд.
 		echo '<div class="fvn-grid">';
 		foreach ( (array) $q->posts as $i => $p ) {
+			$lead = 0 === $i && ! $paged;
 			$ex  = has_excerpt( $p ) ? get_the_excerpt( $p ) : wp_trim_words( wp_strip_all_tags( $p->post_content ), 26 );
-			$img = get_the_post_thumbnail( $p, 0 === $i ? 'large' : 'medium_large', array( 'loading' => 0 === $i ? 'eager' : 'lazy', 'alt' => get_the_title( $p ) ) );
-			echo '<a class="fvn-gc' . ( 0 === $i ? ' is-lead' : '' ) . '" href="' . esc_url( get_permalink( $p ) ) . '"><span class="fvn-gc-i">' . $img . '</span><span class="fvn-gc-b"><span class="fvn-gc-d">' . esc_html( get_the_date( 'j F Y', $p ) ) . '</span><b>' . esc_html( get_the_title( $p ) ) . '</b><span class="fvn-gc-e">' . esc_html( $ex ) . '</span><span class="fvn-gc-m">Читати →</span></span></a>'; // phpcs:ignore
+			$img = get_the_post_thumbnail( $p, $lead ? 'large' : 'medium_large', array( 'loading' => 0 === $i ? 'eager' : 'lazy', 'alt' => get_the_title( $p ) ) );
+			echo '<a class="fvn-gc' . ( $lead ? ' is-lead' : '' ) . '" href="' . esc_url( get_permalink( $p ) ) . '"><span class="fvn-gc-i">' . $img . '</span><span class="fvn-gc-b"><span class="fvn-gc-d">' . esc_html( get_the_date( 'j F Y', $p ) ) . '</span><b>' . esc_html( get_the_title( $p ) ) . '</b><span class="fvn-gc-e">' . esc_html( $ex ) . '</span><span class="fvn-gc-m">Читати →</span></span></a>'; // phpcs:ignore
 		}
 		echo '</div>';
 	}
