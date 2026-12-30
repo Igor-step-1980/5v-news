@@ -1,0 +1,49 @@
+{
+ "slug": "logic-boole-16-vidkrytyy-lohichnyy-analizator",
+ "title": "Логічний аналізатор на 16 каналів, яким може керувати ШІ: що вміє Logic Boole 16 і чи вистачить моделі за $10",
+ "seo_title": "Logic Boole 16: логічний аналізатор на 16 каналів | 5V",
+ "meta_desc": "Logic Boole 16: відкритий логічний аналізатор на 16 каналів, 200 млн відліків/с, входи ±25 В і робота з ШІ. Порівняння із Sipeed SLogic16U3 та WeAct V2.",
+ "focus_kw": "логічний аналізатор",
+ "excerpt": "Невелика майстерня з Техасу продає відкритий 16-канальний аналізатор, який сам розкаже ШІ-помічнику, що діється на шині. Порівнюємо його з Sipeed за $69 і WeAct за $10.",
+ "html": "<p>Датчик на шині I²C мовчить. Код нібито правильний, живлення є, мультиметр показує на лініях щось близьке до 3,3 В і більше нічим не допоможе. Далі потрібен логічний аналізатор: він запише, що саме мікроконтролер сказав датчику і чи той відповів. Наприкінці грудня в цьому класі приладів з’явився цікавий новачок, <a href=\"https://www.cnx-software.com/2026/12/29/99-16-channel-usb-3-0-open-source-hardware-logic-analyzer-can-work-with-ai-agents-through-an-mcp-server/\">Logic Boole 16</a>. Його схеми відкриті, а запис і розбір сигналів можна доручити ШІ-помічнику.</p>\n\n<h2>Що це за плата</h2>\n<p>Розробник Майкл Вокер продає її під маркою Near Field Supply. На платі 82 × 86 мм стоять ПЛІС Spartan-6, контролер USB 3.0 Infineon FX3 і окремий швидкий компаратор на кожен із 16 входів. Канали поділено на дві групи по вісім, і кожна має власний поріг від 0,3 до 6 В. Тож в одному записі можна поєднати, наприклад, 3,3-вольтовий ESP32 і 5-вольтову Arduino.</p>\n<p>Частота вибірки залежить від кількості каналів: 200 млн відліків за секунду на всіх шістнадцяти, 375 млн на восьми або 750 млн на чотирьох. У двох швидших режимах апаратного тригера немає, про це автор прямо пише в <a href=\"https://github.com/mgwalkerjr95/logic-boole-16\">репозиторії</a>.</p>\n<p>Власної пам’яті для запису плата не має: дані одразу йдуть у комп’ютер. Через це довжина запису залежить від комп’ютера, а от порт і кабель справді мають бути USB 3.0. На USB 2.0 пропускна здатність падає приблизно вдев’ятеро.</p>\n\n<h2>Навіщо аналізатору штучний інтелект</h2>\n<p>Програма має вбудований MCP-сервер. Це стандартний спосіб дати ШІ-помічнику доступ до зовнішнього інструмента. Помічник, який допомагає писати прошивку, може сам виставити поріг, запустити запис, розшифрувати I²C, SPI чи UART і порівняти побачене з кодом.</p>\n<p>Ідея практична, але перевіряти висновки все одно доведеться вам: якщо щуп сидить не на тому контакті, помічник цього не побачить. Без ШІ прилад працює як звичайний: є інтерфейс у браузері, командний рядок, бібліотека для Python та експорт у PulseView.</p>\n\n<h2>Порівняння з двома дешевшими</h2>\n<table>\n<thead><tr><th></th><th>Logic Boole 16</th><th>Sipeed SLogic16U3</th><th>WeAct V2</th></tr></thead>\n<tbody>\n<tr><td>Ціна</td><td>$99 до 31 грудня, потім $114</td><td>близько $59, повний набір близько $70</td><td>близько $10</td></tr>\n<tr><td>16 каналів</td><td>200 млн відліків/с</td><td>200 млн відліків/с</td><td>до 200 млн відліків/с</td></tr>\n<tr><td>4 канали</td><td>750 млн відліків/с</td><td>800 млн відліків/с</td><td>окремо не вказано</td></tr>\n<tr><td>Поріг</td><td>0,3–6 В, окремо для двох груп</td><td>0–6 В</td><td>0,6–1,5 В</td></tr>\n<tr><td>Входи</td><td>±25 В</td><td>0–10 В</td><td>рівні 1,0–3,3 В</td></tr>\n<tr><td>Корпус</td><td>немає</td><td>алюмінієвий</td><td>гола плата</td></tr>\n<tr><td>Відкритість</td><td>схеми, плата, код</td><td>схеми закриті</td><td>прошивка закрита</td></tr>\n</tbody>\n</table>\n<p>Дані про конкурентів узято з оглядів CNX Software: <a href=\"https://www.cnx-software.com/2025/11/12/69-sipeed-slogic16u3-low-cost-logic-analyzer-supports-3-2-gbps-bandwidth-150-protocols/\">SLogic16U3</a> та <a href=\"https://www.cnx-software.com/2026/11/12/weact-logic-analyzer-v2-a-10-usb-3-0-logic-analyzer-board-compatible-with-sigrok-pulseview/\">WeAct Logic Analyzer V2</a>. Ціни вказано без доставки й податків.</p>\n\n<h2>Кому який підійде</h2>\n<ul>\n<li><strong>Arduino, ESP32, STM32 і звичайні датчики.</strong> I²C працює на 100–400 кГц, UART зазвичай на 115 200 бод. Тут вистачить і WeAct за $10. Але він розрахований на рівні до 3,3 В, тому для 5-вольтової Arduino знадобиться перетворювач рівнів.</li>\n<li><strong>Швидкий SPI, дисплеї, пам’ять.</strong> На кожен період тактового сигналу бажано мати щонайменше чотири відліки. Для SPI на 40 МГц це вже 160 млн за секунду, і тут SLogic та Boole на своєму місці.</li>\n<li><strong>Ремонт невідомих плат.</strong> Найцінніші входи на ±25 В: випадковий дотик до лінії 12 В не має стати фатальним. RS-232 з його від’ємною напругою теж уміщується в цей діапазон.</li>\n</ul>\n\n<div class=\"fvn-box\"><b>Обережно з блоками живлення</b><br>Входи Logic Boole 16 не мають гальванічної розв’язки. Земля плати через USB з’єднана із землею комп’ютера, тому чіплятися до первинної, «гарячої» частини імпульсного блока живлення не можна. Діапазон ±25 В від цього не рятує.</div>\n\n<h2>Що треба докупити й перевірити</h2>\n<p>За ці гроші ви отримуєте голу плату: кабель USB 3.0, дроти й щупи купуються окремо. Гребінку для встановлення на Raspberry Pi 4 або 5 кладуть у комплект, але паяти її треба самому. Підтримка Windows 10 і 11, за даними <a href=\"https://circuitdigest.com/news/open-source-16-channel-usb-3-0-logic-analyzer-lets-ai-agents-debug-your-circuits\">CircuitDigest</a>, поки в статусі бета, раніше плата працювала лише з macOS і Linux.</p>\n<p>І головне для нас: серед напрямків доставки видання називає США та Японію. Чи відправляють в Україну, ми підтвердження не знайшли, тож питайте продавця до оплати. Файли KiCad відкриті, але зібрати копію вдома важко: на платі понад 400 деталей, а контролер FX3 у корпусі BGA.</p>",
+ "tags": [
+  "логічний аналізатор",
+  "вимірювання",
+  "I²C",
+  "SPI",
+  "ШІ",
+  "open source"
+ ],
+ "sources": [
+  {
+   "title": "$99 16-channel USB 3.0 open-source hardware logic analyzer can work with AI agents",
+   "url": "https://www.cnx-software.com/2026/12/29/99-16-channel-usb-3-0-open-source-hardware-logic-analyzer-can-work-with-ai-agents-through-an-mcp-server/",
+   "site": "CNX Software"
+  },
+  {
+   "title": "logic-boole-16: репозиторій проєкту",
+   "url": "https://github.com/mgwalkerjr95/logic-boole-16",
+   "site": "GitHub"
+  },
+  {
+   "title": "Open-Source 16-Channel USB 3.0 Logic Analyzer Lets AI Agents Debug Your Circuits",
+   "url": "https://circuitdigest.com/news/open-source-16-channel-usb-3-0-logic-analyzer-lets-ai-agents-debug-your-circuits",
+   "site": "CircuitDigest"
+  },
+  {
+   "title": "WeAct Logic Analyzer V2",
+   "url": "https://www.cnx-software.com/2026/11/12/weact-logic-analyzer-v2-a-10-usb-3-0-logic-analyzer-board-compatible-with-sigrok-pulseview/",
+   "site": "CNX Software"
+  }
+ ],
+ "products": [
+  "логічний аналізатор",
+  "осцилограф",
+  "перетворювач рівнів",
+  "Arduino"
+ ],
+ "image_prompt": "Macro photograph of a bare green-black circuit board with a square FPGA chip, two rows of colorful thin jumper wires leading from pin headers to small grabber clips attached to another tiny board, glowing abstract square-wave light trails floating above the wires, dark navy background, orange and light blue accent light, shallow depth of field, no text, no logos, no brands, no people",
+ "image_alt": "Плата логічного аналізатора з дротами й цифровими сигналами на кількох каналах",
+ "image": "news/2026/12/logic-boole-16-vidkrytyy-lohichnyy-analizator.webp",
+ "status": "publish"
+}

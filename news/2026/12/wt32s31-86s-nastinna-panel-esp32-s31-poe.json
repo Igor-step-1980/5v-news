@@ -1,0 +1,44 @@
+{
+ "slug": "wt32s31-86s-nastinna-panel-esp32-s31-poe",
+ "title": "Настінна панель на ESP32-S31 за $45: екран, PoE та RS485 є, а реле для лампи доведеться додати",
+ "seo_title": "WT32S31-86S: панель розумного дому на ESP32-S31 | 5V",
+ "meta_desc": "WT32S31-86S: настінна панель на ESP32-S31 з екраном 3,95 дюйма, Wi-Fi 6, Zigbee, PoE і RS485 за 45 доларів. Що перевірити до покупки: монтаж, живлення, реле.",
+ "focus_kw": "WT32S31-86S",
+ "excerpt": "Wireless-Tag зібрала в корпусі вимикача сенсорний екран, Zigbee, Ethernet і датчик клімату. Розбираємо, як її живити, куди монтувати в Україні та чого в ній бракує.",
+ "html": "<p>Саморобний пульт розумного дому зазвичай виглядає так: плата, екран на шлейфі, надрукований корпус і USB-кабель, що звисає зі стіни. Китайська Wireless-Tag пропонує те саме одним готовим вузлом. Її <a href=\"https://www.cnx-software.com/2026/12/29/wireless-tag-wt32s31-86s-an-86-type-smart-home-control-panel-with-esp32-s31-3-95-inch-touchscreen-poe-and-rs485/\">WT32S31-86S</a> має розмір настінного вимикача, коштує $45 і програмується як звичайна плата ESP32.</p>\n\n<h2>Що всередині</h2>\n<ul>\n<li><strong>Процесор:</strong> ESP32-S31, два ядра RISC-V до 320 МГц і ще одне економне, до 40 МГц;</li>\n<li><strong>Пам’ять:</strong> 32 МБ PSRAM і 16 МБ flash;</li>\n<li><strong>Екран:</strong> квадратний IPS 3,95 дюйма, 480 × 480, сенсор з мультидотиком;</li>\n<li><strong>Радіо:</strong> Wi-Fi 6 на 2,4 ГГц, Bluetooth 5.4 LE, Zigbee та Thread;</li>\n<li><strong>Дроти:</strong> Ethernet 100 Мбіт/с, RS485, USB-C;</li>\n<li><strong>Датчики:</strong> температура, вологість, освітленість, а також мікрофон і динамік.</li>\n</ul>\n<p>Тридцять два мегабайти оперативної пам’яті тут не для краси. Один повний кадр 480 × 480 з 16-бітним кольором займає близько 450 КБ, тобто майже всю внутрішню пам’ять чипа (512 КБ). Із зовнішньою PSRAM вистачає місця на кілька кадрів, іконки та шрифти, тож інтерфейс на LVGL не доведеться різати до кнопок без анімації.</p>\n\n<h2>Три способи дати живлення</h2>\n<p>Для настінного приладу це важливіше за мегагерци, бо від живлення залежить, які дроти закладати в стіну.</p>\n<table>\n<thead><tr><th>Живлення</th><th>Куди під’єднати</th><th>Коли зручно</th></tr></thead>\n<tbody>\n<tr><td>5 В</td><td>USB-C</td><td>на столі, поки пишете прошивку</td></tr>\n<tr><td>12–48 В постійного струму</td><td>клемник, спільний з RS485</td><td>є слабкострумова лінія від щитка; одним кабелем ідуть і живлення, і дані</td></tr>\n<tr><td>PoE</td><td>роз’єм RJ45 на платі розширення ZXACC-EXT86D</td><td>до місця монтажу доведено виту пару, у щитку є PoE-комутатор</td></tr>\n</tbody>\n</table>\n<p>Якщо обираєте 12–48 В, на довгій лінії краще 24 В, ніж 12: за тієї самої потужності струм удвічі менший, і менше напруги губиться на дроті. А ще така схема легко переживе вимкнення світла, якщо блок живлення в щитку має резервний акумулятор.</p>\n<div class=\"fvn-box\"><b>220 В сюди не подають</b><br>Корпус схожий на вимикач, але мережевого входу в панелі немає. Старий вимикач на її місці означає, що фазні дроти треба від’єднати й надійно ізолювати, а низьку напругу підвести окремо.</div>\n\n<h2>Чого в ній немає</h2>\n<p><strong>Реле.</strong> У переліку характеристик їх не вказано, на це звернуло увагу й видання <a href=\"https://noticias.mechatronicstore.cl/electronica/wt32s31-86s-un-panel-domotico-con-esp32-s31-y-poe-por-45-dolares\">MechaNoticias</a>. Панель показує і командує, а лампу вмикає хтось інший: модуль реле на RS485 у щитку, розетка із Zigbee або окрема ESP32 з реле.</p>\n<p><strong>Готових прикладів.</strong> Заявлено підтримку ESP-IDF, Arduino IDE та власного графічного редактора 8ms. Виробник виклав посібник із розпіновкою, кресленнями та схемами. Проте публічного коду саме для цієї панелі автор CNX Software не знайшов. Про ESPHome чи Home Assistant у прочитаних нами джерелах теж ні слова. Поки що це покупка для тих, хто готовий сам запускати дисплей за схемою.</p>\n\n<h2>Чи стане вона в українську стіну</h2>\n<p>Індекс 86 у назві означає китайський стандарт: квадратна монтажна коробка для рамки 86 × 86 мм. У наших квартирах зазвичай стоять круглі підрозетники діаметром близько 68 мм. Сама панель має розміри 86,6 × 86,6 × 34,69 мм, тому перед покупкою порівняйте креслення задньої частини зі своєю коробкою. Можливі виходи: квадратна коробка під 86-й стандарт, накладний монтаж або перехідна рамка, надрукована на 3D-принтері. Виробник дає 3D-моделі плат у форматі STEP, тож міряти штангенциркулем не доведеться.</p>\n\n<h2>Брати зараз чи зачекати</h2>\n<p>Сорок п’ять доларів за екран, корпус, датчики та чотири види зв’язку виглядають помірно. Дві речі варто з’ясувати у продавця. Перша: чи входить у цю суму плата з Ethernet і PoE, бо в публікаціях, зокрема в <a href=\"https://www.notebookcheck.net/Sleek-DIY-wall-display-Smart-home-panel-with-ESP32-S31-PoE-and-sensors-launches-at-a-low-price.1490911.0.html\">Notebookcheck</a>, це не уточнено. Друга: комплект із програматором, про який пише CNX Software.</p>\n<p>Якщо панель потрібна вже цього місяця і з готовими прикладами, спокійніше взяти екран на ESP32-S3: бібліотек і чужих проєктів для нього набагато більше. Якщо ж важливі Zigbee чи Thread без додаткового модуля, новинка має сенс, бо в S3 такого радіо немає.</p>",
+ "tags": [
+  "ESP32-S31",
+  "розумний дім",
+  "PoE",
+  "RS485",
+  "Zigbee",
+  "LVGL"
+ ],
+ "sources": [
+  {
+   "title": "Wireless-Tag WT32S31-86S: an 86-type smart home control panel with ESP32-S31",
+   "url": "https://www.cnx-software.com/2026/12/29/wireless-tag-wt32s31-86s-an-86-type-smart-home-control-panel-with-esp32-s31-3-95-inch-touchscreen-poe-and-rs485/",
+   "site": "CNX Software"
+  },
+  {
+   "title": "Sleek DIY wall display: Smart home panel with ESP32-S31, PoE, and sensors launches at a low price",
+   "url": "https://www.notebookcheck.net/Sleek-DIY-wall-display-Smart-home-panel-with-ESP32-S31-PoE-and-sensors-launches-at-a-low-price.1490911.0.html",
+   "site": "Notebookcheck"
+  },
+  {
+   "title": "WT32S31-86S, un panel domótico con ESP32-S31 y PoE por 45 dólares",
+   "url": "https://noticias.mechatronicstore.cl/electronica/wt32s31-86s-un-panel-domotico-con-esp32-s31-y-poe-por-45-dolares",
+   "site": "MechaNoticias"
+  }
+ ],
+ "products": [
+  "ESP32",
+  "модуль реле",
+  "RS485",
+  "DC-DC перетворювач"
+ ],
+ "image_prompt": "Isometric 3D illustration of a cutaway interior wall with a square glass touch panel mounted flush, abstract glowing round dial and simple icons on its screen without any letters, an ethernet cable and two thin wires running inside the wall down to a small relay module on a rail, evening room light, dark navy palette with orange and light blue accents, no text, no logos, no brands, no people",
+ "image_alt": "Квадратна сенсорна панель розумного дому на стіні, до якої підведено мережевий кабель",
+ "image": "news/2026/12/wt32s31-86s-nastinna-panel-esp32-s31-poe.webp",
+ "status": "publish"
+}
