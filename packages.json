@@ -25,9 +25,9 @@
   "note": "Описи A2W Notify і FV Feeds у меню 5V"
  },
  "marketplace-sync": {
-  "version": "0.51.0",
-  "sha256": "18b35f51dbef55e1efe988431b35ae1e86b540a267a115ea3be07081cd15aeff",
-  "note": "Видно хід пошуку; перехід з A2W Notify одним натисканням; повідомлення вам про нові замовлення сайту",
+  "version": "0.51.1",
+  "sha256": "55036a6569917d914e85c23e0758900b213605b0fc7706bc751efd7bbaed40ad",
+  "note": "Перехід з A2W Notify не затирає робочі дані Нової пошти",
   "enc": "0ece4bddc238"
  }
 }
