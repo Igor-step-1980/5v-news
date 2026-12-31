@@ -1,0 +1,626 @@
+{
+"note": "Коди SOT-23-6 ШИМ. ^ — начало надписи, иначе код в любом месте. pin3: n — не используется, r — резистор частоты, p — защита. Собрано по открытым таблицам, с даташитами сверено не всё.",
+"items": [
+{
+"pn": "SG6849-65",
+"maker": "Fairchild",
+"codes": [
+"^BB"
+],
+"pin3": "n"
+},
+{
+"pn": "SG6849",
+"maker": "System General",
+"codes": [
+"^MB",
+"^EB"
+],
+"pin3": "n"
+},
+{
+"pn": "SGP400",
+"maker": "System General",
+"codes": [
+"^AAK"
+],
+"pin3": "n"
+},
+{
+"pn": "AP3103A",
+"maker": "Diodes Inc.",
+"codes": [
+"^GHL"
+],
+"pin3": "r"
+},
+{
+"pn": "AP8263",
+"maker": "AiT Semiconductor",
+"codes": [
+"^S1"
+],
+"pin3": "r"
+},
+{
+"pn": "AT3263",
+"maker": "ATC Technology",
+"codes": [
+"^3263"
+],
+"pin3": "r"
+},
+{
+"pn": "CR6848",
+"maker": "Chip-Rail",
+"codes": [
+"^848"
+],
+"pin3": "r"
+},
+{
+"pn": "CR6850",
+"maker": "Chip-Rail",
+"codes": [
+"^850"
+],
+"pin3": "r"
+},
+{
+"pn": "CR6851",
+"maker": "Chip-Rail",
+"codes": [
+"^851"
+],
+"pin3": "r"
+},
+{
+"pn": "FAN6602R",
+"maker": "Fairchild",
+"codes": [
+"^ACC"
+],
+"pin3": "r"
+},
+{
+"pn": "GR8830",
+"maker": "Grenergy",
+"codes": [
+"^30"
+],
+"pin3": "r"
+},
+{
+"pn": "GR8836",
+"maker": "Grenergy",
+"codes": [
+"^36"
+],
+"pin3": "r"
+},
+{
+"pn": "HT2263",
+"maker": "Hot-Chip",
+"codes": [
+"^63"
+],
+"pin3": "r"
+},
+{
+"pn": "LD7531",
+"maker": "Leadtrend",
+"codes": [
+"P31"
+],
+"pin3": "r"
+},
+{
+"pn": "LD7531A",
+"maker": "Leadtrend",
+"codes": [
+"P31A",
+"^31A"
+],
+"pin3": "r"
+},
+{
+"pn": "LD7535",
+"maker": "Leadtrend",
+"codes": [
+"P35",
+"^35"
+],
+"pin3": "r"
+},
+{
+"pn": "LD7535A",
+"maker": "Leadtrend",
+"codes": [
+"35A"
+],
+"pin3": "r"
+},
+{
+"pn": "LD7550",
+"maker": "Leadtrend",
+"codes": [
+"P50"
+],
+"pin3": "r"
+},
+{
+"pn": "LD7550B",
+"maker": "Leadtrend",
+"codes": [
+"P50B"
+],
+"pin3": "r"
+},
+{
+"pn": "LD7551",
+"maker": "Leadtrend",
+"codes": [
+"P51"
+],
+"pin3": "r"
+},
+{
+"pn": "LD7551C",
+"maker": "Leadtrend",
+"codes": [
+"P51C"
+],
+"pin3": "r"
+},
+{
+"pn": "NX1049",
+"maker": "Innuovo",
+"codes": [
+"^49"
+],
+"pin3": "r"
+},
+{
+"pn": "OB2262",
+"maker": "On-Bright",
+"codes": [
+"^62"
+],
+"pin3": "r"
+},
+{
+"pn": "OB2263",
+"maker": "On-Bright",
+"codes": [
+"^63"
+],
+"pin3": "r"
+},
+{
+"pn": "PT4201",
+"maker": "Powtech",
+"codes": [
+"^4201"
+],
+"pin3": "r"
+},
+{
+"pn": "R7731",
+"maker": "Richtek",
+"codes": [
+"^0Q="
+],
+"pin3": "r"
+},
+{
+"pn": "R7731A",
+"maker": "Richtek",
+"codes": [
+"^IDP="
+],
+"pin3": "r"
+},
+{
+"pn": "SD4870",
+"maker": "Silan",
+"codes": [
+"^4870"
+],
+"pin3": "r"
+},
+{
+"pn": "SF1530",
+"maker": "SiFirst",
+"codes": [
+"^30"
+],
+"pin3": "r"
+},
+{
+"pn": "SG5701",
+"maker": "System General",
+"codes": [
+"^AAE"
+],
+"pin3": "r"
+},
+{
+"pn": "SG6848",
+"maker": "Fairchild, System General",
+"codes": [
+"^AAH",
+"^EA"
+],
+"pin3": "r"
+},
+{
+"pn": "SG6858",
+"maker": "Fairchild",
+"codes": [
+"^AAI"
+],
+"pin3": "r"
+},
+{
+"pn": "SG6859",
+"maker": "Fairchild",
+"codes": [
+"^AAJM"
+],
+"pin3": "r"
+},
+{
+"pn": "SG6859A",
+"maker": "Fairchild",
+"codes": [
+"^AAJF"
+],
+"pin3": "r"
+},
+{
+"pn": "SG6860",
+"maker": "Fairchild",
+"codes": [
+"^AAQ"
+],
+"pin3": "r"
+},
+{
+"pn": "SP6850",
+"maker": "Sporton Lab",
+"codes": [
+"^850"
+],
+"pin3": "r"
+},
+{
+"pn": "SP6853",
+"maker": "Sporton Lab",
+"codes": [
+"^853"
+],
+"pin3": "r"
+},
+{
+"pn": "UC3863",
+"maker": "Unisonic (UTC)",
+"codes": [
+"^U863"
+],
+"pin3": "r"
+},
+{
+"pn": "AP3105",
+"maker": "Diodes Inc.",
+"codes": [
+"^GHN"
+],
+"pin3": "p"
+},
+{
+"pn": "AP3105V",
+"maker": "Diodes Inc.",
+"codes": [
+"^GHO"
+],
+"pin3": "p"
+},
+{
+"pn": "AP3105L",
+"maker": "Diodes Inc.",
+"codes": [
+"^GHP"
+],
+"pin3": "p"
+},
+{
+"pn": "AP3105R",
+"maker": "Diodes Inc.",
+"codes": [
+"^GHQ"
+],
+"pin3": "p"
+},
+{
+"pn": "AP3105NA",
+"maker": "Diodes Inc.",
+"codes": [
+"^GKN"
+],
+"pin3": "p"
+},
+{
+"pn": "AP3105NV",
+"maker": "Diodes Inc.",
+"codes": [
+"^GKO"
+],
+"pin3": "p"
+},
+{
+"pn": "AP3105NL",
+"maker": "Diodes Inc.",
+"codes": [
+"^GKP"
+],
+"pin3": "p"
+},
+{
+"pn": "AP3105NR",
+"maker": "Diodes Inc.",
+"codes": [
+"^GKQ"
+],
+"pin3": "p"
+},
+{
+"pn": "AP3125A",
+"maker": "Diodes Inc.",
+"codes": [
+"^GLS"
+],
+"pin3": "p"
+},
+{
+"pn": "AP3125V",
+"maker": "Diodes Inc.",
+"codes": [
+"^GLU"
+],
+"pin3": "p"
+},
+{
+"pn": "AP3125L",
+"maker": "Diodes Inc.",
+"codes": [
+"^GNB"
+],
+"pin3": "p"
+},
+{
+"pn": "AP3125R",
+"maker": "Diodes Inc.",
+"codes": [
+"^GNC"
+],
+"pin3": "p"
+},
+{
+"pn": "AP3125B",
+"maker": "Diodes Inc.",
+"codes": [
+"^GLV"
+],
+"pin3": "p"
+},
+{
+"pn": "AP3125HA",
+"maker": "Diodes Inc.",
+"codes": [
+"^GNP"
+],
+"pin3": "p"
+},
+{
+"pn": "AP3125HB",
+"maker": "Diodes Inc.",
+"codes": [
+"^GNQ"
+],
+"pin3": "p"
+},
+{
+"pn": "AP31261",
+"maker": "Diodes Inc.",
+"codes": [
+"^GPE"
+],
+"pin3": "p"
+},
+{
+"pn": "AP3127",
+"maker": "Diodes Inc.",
+"codes": [
+"^GPH"
+],
+"pin3": "p"
+},
+{
+"pn": "AP3127H",
+"maker": "Diodes Inc.",
+"codes": [
+"^GSH"
+],
+"pin3": "p"
+},
+{
+"pn": "AP3301",
+"maker": "Diodes Inc.",
+"codes": [
+"^GTC"
+],
+"pin3": "p"
+},
+{
+"pn": "FAN6862",
+"maker": "Fairchild",
+"codes": [
+"^ABD"
+],
+"pin3": "p"
+},
+{
+"pn": "FAN6863",
+"maker": "Fairchild",
+"codes": [
+"^ABR"
+],
+"pin3": "p"
+},
+{
+"pn": "HT2273",
+"maker": "Hot-Chip",
+"codes": [
+"^73"
+],
+"pin3": "p"
+},
+{
+"pn": "LD7510",
+"maker": "Leadtrend",
+"codes": [
+"P10"
+],
+"pin3": "p"
+},
+{
+"pn": "LD7510J",
+"maker": "Leadtrend",
+"codes": [
+"P10J"
+],
+"pin3": "p"
+},
+{
+"pn": "LD7513",
+"maker": "Leadtrend",
+"codes": [
+"P13"
+],
+"pin3": "p"
+},
+{
+"pn": "LD7530",
+"maker": "Leadtrend",
+"codes": [
+"P30"
+],
+"pin3": "p"
+},
+{
+"pn": "LD7530A",
+"maker": "Leadtrend",
+"codes": [
+"P30A",
+"^SL01"
+],
+"pin3": "p"
+},
+{
+"pn": "LD7532",
+"maker": "Leadtrend",
+"codes": [
+"P32"
+],
+"pin3": "p"
+},
+{
+"pn": "LD7532A",
+"maker": "Leadtrend",
+"codes": [
+"P32A"
+],
+"pin3": "p"
+},
+{
+"pn": "LD7532H",
+"maker": "Leadtrend",
+"codes": [
+"P32H"
+],
+"pin3": "p"
+},
+{
+"pn": "LD7533",
+"maker": "Leadtrend",
+"codes": [
+"P33"
+],
+"pin3": "p"
+},
+{
+"pn": "LD7536",
+"maker": "Leadtrend",
+"codes": [
+"P36"
+],
+"pin3": "p"
+},
+{
+"pn": "LD7536R",
+"maker": "Leadtrend",
+"codes": [
+"P36R"
+],
+"pin3": "p"
+},
+{
+"pn": "LD7537R",
+"maker": "Leadtrend",
+"codes": [
+"P37R"
+],
+"pin3": "p"
+},
+{
+"pn": "ME8204",
+"maker": "MicrOne",
+"codes": [
+"^ME8204"
+],
+"pin3": "p"
+},
+{
+"pn": "NCP1250",
+"maker": "ON Semi",
+"codes": [
+"^25"
+],
+"pin3": "p"
+},
+{
+"pn": "NCP1251",
+"maker": "ON Semi",
+"codes": [
+"^5"
+],
+"pin3": "p"
+},
+{
+"pn": "OB2273",
+"maker": "On-Bright",
+"codes": [
+"^73"
+],
+"pin3": "p"
+},
+{
+"pn": "UC3873",
+"maker": "Unisonic (UTC)",
+"codes": [
+"^U873"
+],
+"pin3": "p"
+}
+]
+}
