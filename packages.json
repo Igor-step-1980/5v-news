@@ -26,9 +26,9 @@
   "enc": "0ece4bddc238"
  },
  "fv-feeds": {
-  "version": "1.5.1",
-  "sha256": "563c24a7d396476c8e45cde1561dfb3613ae10ffade2d676384a7457e64b324f",
-  "note": "Реклама Google: важчим за 2 кг товарам — своя вартість доставки у фіді",
+  "version": "1.6.0",
+  "sha256": "fbb2fc600011f73ae079bf656acd5495f5cc721d70b4481ed473f52972741232",
+  "note": "Фід Rozetka з категоріями, акційна ціна у фіді Prom, швидша сторінка товарів",
   "enc": "0ece4bddc238"
  },
  "fv-storefront": {
