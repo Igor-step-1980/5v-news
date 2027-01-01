@@ -1,0 +1,72 @@
+{
+ "slug": "esp32-s31-on-sale-what-it-adds-who-should-wait",
+ "date": "2027-01-02",
+ "publish_at": "2027-01-02T09:00:00+02:00",
+ "image": "2027/01/esp32-s31-on-sale-what-it-adds-who-should-wait.webp",
+ "cover": {
+  "kinds": [
+   "chip",
+   "antenna"
+  ],
+  "label": "ESP32-S31: Wi-Fi 6 + Zigbee + Ethernet"
+ },
+ "products": [],
+ "guides": [
+  "choose-board",
+  "home-assistant"
+ ],
+ "sources": [
+  {
+   "title": "You can now buy the ESP32-S31 development board",
+   "url": "https://www.xda-developers.com/you-can-now-buy-the-esp32-s31-development-board-and-its-at-a-nice-price-point/",
+   "site": "XDA Developers"
+  },
+  {
+   "title": "ESP32-S31: specs, architecture and comparison",
+   "url": "https://blog.quadmeup.com/2026/11/09/esp32-s31-specs-architecture-and-esp32-s3-c3-comparison/",
+   "site": "QuadMeUp"
+  },
+  {
+   "title": "ESP32-S31 dev kits are arriving",
+   "url": "https://iotadda.com/article/esp32-s31-dev-kits-which-esp32-to-buy",
+   "site": "IoTAdda"
+  },
+  {
+   "title": "Best ESP32 boards for ESPHome",
+   "url": "https://computingforgeeks.com/best-esp32-boards-esphome/",
+   "site": "ComputingForGeeks"
+  }
+ ],
+ "i18n": {
+  "en": {
+   "title": "ESP32-S31 is on sale: what the new chip adds and who should wait",
+   "desc": "Wi-Fi 6, classic Bluetooth, Zigbee, Thread and gigabit Ethernet in one ESP32. Why ESPHome users should not rush to buy a board yet.",
+   "alt": "ESP32-S31 chip",
+   "html": "<p>For years an ESP32 project began with a compromise. The S3 has power but no Zigbee. The C6 has Zigbee but no classic Bluetooth. The S31 is meant to end that choice.</p>\n<h2>What is inside</h2>\n<ul><li>Two RISC-V cores at up to 320 MHz</li><li>Wi-Fi 6 in the 2.4 GHz band, Bluetooth 5.4 including the classic mode used by speakers and headsets</li><li>Zigbee and Thread</li><li>A gigabit Ethernet controller</li></ul>\n<p>Mass production started on 27 July 2026. The first Espressif board was sold for $22.89 on its AliExpress store, later kits with a screen cost from about $29 to $59.</p>\n<h2>Buy now or wait?</h2>\n<table><thead><tr><th>Your project</th><th>Advice</th></tr></thead><tbody><tr><td>ESPHome, Home Assistant</td><td>wait: the default framework does not build for it yet</td></tr><tr><td>Arduino sketches with common libraries</td><td>check every library first</td></tr><tr><td>ESP-IDF 6.1, audio, gateways</td><td>worth trying</td></tr><tr><td>A simple sensor</td><td>a C3 or C6 is cheaper and enough</td></tr></tbody></table>\n<p>The published datasheet is still a preliminary version, so a few numbers may change. Pins and modules differ from the S3, an old carrier board will not fit.</p>"
+  },
+  "uk": {
+   "title": "ESP32-S31 уже продають: що нового в чипі та кому поки не варто поспішати",
+   "desc": "Wi-Fi 6, звичайний Bluetooth, Zigbee, Thread і гігабітний Ethernet в одному ESP32. Чому для ESPHome краще зачекати.",
+   "alt": "Чип ESP32-S31",
+   "html": "<p>Колонка по Bluetooth і датчики Zigbee на одній платі. Досі для цього потрібні були два чипи, бо ESP32-S3 не вміє ні того, ні іншого. У ESP32-S31 є обидва режими.</p>\n<h2>Коротко про залізо</h2>\n<p>Два ядра RISC-V до 320 МГц, Wi-Fi 6 на 2,4 ГГц, Bluetooth 5.4 разом із класичним, Zigbee, Thread і контролер гігабітного Ethernet. Серійний випуск почався 27 липня 2026 року.</p>\n<h2>Чи купувати зараз</h2>\n<ul><li>Розумний дім на ESPHome: зачекайте. Стандартний фреймворк ESPHome під нього ще не збирається, доведеться вручну закріплювати версію</li><li>Датчик на батарейці: C3 або C6 дешевші, зайві можливості тільки заважатимуть</li><li>Шлюз Zigbee з кабелем до роутера: цікаво, але готуйтеся до ESP-IDF</li><li>Звук по Bluetooth: нарешті є заміна старому ESP32</li></ul>\n<h2>Скільки коштує</h2>\n<p>Першу плату Espressif продавала за 22,89 долара у своєму магазині на AliExpress. Набори з екраном коштують приблизно від 29 до 59 доларів. Додайте доставку й перевірте, чи це саме S31, а не S3: різниця в одній цифрі, а продавці плутають.</p>\n<p>Документація поки попередня, тож окремі характеристики можуть уточнити.</p>"
+  },
+  "ru": {
+   "title": "ESP32-S31: один чип вместо S3 и C6, но брать его рано не всем",
+   "desc": "Новый ESP32 получил Wi-Fi 6, обычный Bluetooth, Zigbee и гигабитный Ethernet. Разбираем, для каких проектов он готов уже сейчас.",
+   "alt": "Чип ESP32-S31",
+   "html": "<table><thead><tr><th>Параметр</th><th>ESP32-S3</th><th>ESP32-C6</th><th>ESP32-S31</th></tr></thead><tbody><tr><td>Ядра</td><td>2, до 240 МГц</td><td>1, до 160 МГц</td><td>2, до 320 МГц</td></tr><tr><td>Wi-Fi</td><td>4</td><td>6</td><td>6</td></tr><tr><td>Классический Bluetooth</td><td>нет</td><td>нет</td><td>есть</td></tr><tr><td>Zigbee и Thread</td><td>нет</td><td>есть</td><td>есть</td></tr><tr><td>Ethernet</td><td>внешний модуль</td><td>внешний модуль</td><td>гигабитный контроллер</td></tr></tbody></table>\n<p>Таблица объясняет интерес к новинке лучше пресс-релизов. Серийный выпуск идёт с 27 июля 2026 года, первая плата Espressif стоила 22,89 доллара, наборы с экраном стоят примерно от 29 до 59.</p>\n<h2>Кому уже можно</h2>\n<p>Тем, кто пишет на ESP-IDF 6.1 и новее: колонки, шлюзы Zigbee с проводным интернетом, панели с экраном.</p>\n<h2>Кому подождать</h2>\n<p>Пользователям ESPHome. Сборка под S31 требует вручную указать версию фреймворка, с настройками по умолчанию она не проходит. Для Arduino проверяйте каждую библиотеку: те, что напрямую работают с железом, нужно переносить.</p>\n<h2>На что смотреть при покупке</h2>\n<p>Разводка модулей другая, в панельку от S3 он не встанет. Название легко спутать с ESP32-S3, сверяйте маркировку на фото. Документация пока предварительная.</p>"
+  },
+  "pl": {
+   "title": "ESP32-S31 w sprzedaży: Wi-Fi 6, Zigbee i Bluetooth Classic w jednym układzie",
+   "desc": "Nowy układ Espressif łączy zalety S3 i C6 oraz dodaje gigabitowy Ethernet. Kiedy warto kupić płytkę, a kiedy poczekać na ESPHome.",
+   "alt": "Układ ESP32-S31",
+   "html": "<p>Kto budował bramkę Zigbee z głośnikiem Bluetooth, zna problem: potrzebne były dwa układy. ESP32-S31 łączy te funkcje. Ma dwa rdzenie RISC-V do 320 MHz, Wi-Fi 6 w paśmie 2,4 GHz, Bluetooth 5.4 z trybem klasycznym, Zigbee, Thread i kontroler gigabitowego Ethernetu.</p>\n<h2>Trzy pytania przed zakupem</h2>\n<ul><li>Czy używasz ESPHome? Jeśli tak, poczekaj. Domyślna konfiguracja jeszcze nie buduje oprogramowania dla S31</li><li>Czy masz biblioteki Arduino korzystające wprost ze sprzętu? Mogą wymagać przeróbki</li><li>Czy wystarczy zwykły czujnik? Wtedy C3 lub C6 będzie tańszy i oszczędniejszy</li></ul>\n<h2>Ceny i dostępność</h2>\n<p>Produkcja seryjna ruszyła 27 lipca 2026. Pierwsza płytka kosztowała 22,89 dolara w sklepie Espressif na AliExpress, zestawy z ekranem od około 29 do 59 dolarów. Do tego dochodzą VAT i wysyłka.</p>\n<p>W ofertach sprawdzaj oznaczenie na zdjęciu, bo S31 łatwo pomylić z S3. Karta katalogowa ma na razie status wstępny.</p>"
+  },
+  "de": {
+   "title": "ESP32-S31 im Handel: Was der neue Chip kann und für wen er zu früh kommt",
+   "desc": "Wi-Fi 6, Bluetooth Classic, Zigbee, Thread und Gigabit-Ethernet auf einem ESP32. Warum ESPHome-Nutzer noch warten sollten.",
+   "alt": "ESP32-S31 Chip",
+   "html": "<p>Mit dem ESP32-S31 führt Espressif zusammen, was bisher auf mehrere Chips verteilt war. Zwei RISC-V-Kerne laufen mit bis zu 320 MHz, dazu kommen Wi-Fi 6 auf 2,4 GHz, Bluetooth 5.4 samt Classic, Zigbee, Thread und ein Gigabit-Ethernet-Controller.</p>\n<h2>Einordnung</h2>\n<table><thead><tr><th>Vorhaben</th><th>Empfehlung</th></tr></thead><tbody><tr><td>Lautsprecher mit Bluetooth Classic</td><td>erster sinnvoller Nachfolger des alten ESP32</td></tr><tr><td>Zigbee- oder Thread-Gateway am LAN-Kabel</td><td>geeignet, Entwicklung mit ESP-IDF</td></tr><tr><td>ESPHome-Gerät</td><td>abwarten, der Standard-Build unterstützt den Chip noch nicht</td></tr><tr><td>Batteriesensor</td><td>C3 oder C6 genügt</td></tr></tbody></table>\n<h2>Preise</h2>\n<p>Die Serienfertigung begann am 27. Juli 2026. Das erste Board von Espressif kostete 22,89 Dollar auf AliExpress, Kits mit Display liegen bei rund 29 bis 59 Dollar, jeweils zuzüglich Einfuhrumsatzsteuer.</p>\n<p>Module und Pinbelegung sind nicht mit dem S3 kompatibel. Beim Bestellen genau auf die Bezeichnung achten, S3 und S31 werden leicht verwechselt. Das Datenblatt ist noch vorläufig.</p>"
+  }
+ }
+}

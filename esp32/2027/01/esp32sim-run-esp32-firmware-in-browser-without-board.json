@@ -1,0 +1,67 @@
+{
+ "slug": "esp32sim-run-esp32-firmware-in-browser-without-board",
+ "date": "2027-01-04",
+ "publish_at": "2027-01-04T09:00:00+02:00",
+ "image": "2027/01/esp32sim-run-esp32-firmware-in-browser-without-board.webp",
+ "cover": {
+  "kinds": [
+   "panel",
+   "chip"
+  ],
+  "label": "esp32sim: ESP32 in the browser"
+ },
+ "products": [],
+ "guides": [
+  "choose-board",
+  "cannot-flash"
+ ],
+ "sources": [
+  {
+   "title": "esp32sim",
+   "url": "https://github.com/mikroverk/esp32sim",
+   "site": "GitHub"
+  },
+  {
+   "title": "esp32sim in the browser",
+   "url": "https://mikroverk.github.io/esp32sim/",
+   "site": "Mikroverk"
+  },
+  {
+   "title": "Wokwi simulator",
+   "url": "https://wokwi.com",
+   "site": "Wokwi"
+  }
+ ],
+ "i18n": {
+  "en": {
+   "title": "Try ESP32 firmware without a board: esp32sim runs it in the browser",
+   "desc": "An open emulator starts real firmware for the S3, C3, C6 and other chips in a browser tab. What it shows well and what still needs hardware.",
+   "alt": "Panel and chip",
+   "html": "<p>The parcel with the board is two weeks away, the code is ready today. An emulator closes this gap. Esp32sim is an open one: it boots the chip's own ROM, the real bootloader and your unchanged firmware file, and it runs in the browser.</p>\n<h2>How far along it is</h2>\n<table><thead><tr><th>Chip</th><th>State according to the authors</th></tr></thead><tbody><tr><td>ESP32-S3</td><td>mature</td></tr><tr><td>ESP32 classic</td><td>early</td></tr><tr><td>ESP32-C5</td><td>early</td></tr><tr><td>ESP32-C3, C6, P4, S31</td><td>draft</td></tr></tbody></table>\n<p>It also draws whole boards, among them the Waveshare Touch-LCD-4B and the Cheap Yellow Display, with touch and LEDs.</p>\n<h2>Good for</h2>\n<ul><li>Interface layouts on a screen you have not bought yet</li><li>Checking that an update boots before you send it to a device on a roof</li><li>Lessons, where a class has one board for everyone</li></ul>\n<h2>Not good for</h2>\n<p>Radio range, current draw, sensor noise and a supply that sags when Wi-Fi starts. These are the things that break projects in real life, and only a board shows them.</p>\n<p>Wokwi remains the easier start: it has parts and wires you can drag. Esp32sim is for a firmware file you already have.</p>"
+  },
+  "uk": {
+   "title": "Перевірити прошивку ESP32 без плати: емулятор esp32sim у браузері",
+   "desc": "Відкритий емулятор запускає справжню прошивку ESP32-S3 у вкладці браузера. Кому допоможе і чого не покаже.",
+   "alt": "Панель і чип",
+   "html": "<p>Плата їде з Китаю три тижні. Дисплей за 30 доларів страшно купувати, не знаючи, чи вміститься на ньому ваш інтерфейс. Для обох випадків є спосіб запустити прошивку взагалі без заліза.</p>\n<h2>Чим esp32sim відрізняється від Wokwi</h2>\n<p>Wokwi зручний для навчання: перетягуєш деталі, з’єднуєш дротами. Esp32sim бере готовий файл прошивки й виконує його так, як це робить чип, починаючи із завантажувача. Проєкт відкритий, працює і в браузері, і на комп’ютері без інтернету. Останнє під час відключень зайвим не буде.</p>\n<h2>Що підтримується</h2>\n<p>Найкраще працює ESP32-S3. Звичайний ESP32 і C5 автори називають ранніми, C3, C6, P4 та S31 чорновими. Серед готових плат є жовтий дисплей CYD і панель Waveshare 4B.</p>\n<h2>Три корисні застосування</h2>\n<ul><li>Підібрати розмір шрифтів і кнопок до покупки екрана</li><li>Переконатися, що оновлення завантажується, перш ніж слати його на пристрій у полі</li><li>Показати учням роботу коду, коли плата одна на клас</li></ul>\n<h2>Чого емулятор не знає</h2>\n<p>Він не покаже просідання живлення, слабкий Wi-Fi за бетонною стіною та шум датчика. Саме на цьому проєкти й ламаються, тому перед встановленням однаково потрібна справжня плата.</p>"
+  },
+  "ru": {
+   "title": "esp32sim: запускаем прошивку ESP32 в браузере, пока плата в пути",
+   "desc": "Открытый эмулятор исполняет настоящий файл прошивки вместе с экраном и касаниями. Возможности, пробелы и сравнение с Wokwi.",
+   "alt": "Панель и чип",
+   "html": "<p>Обычно порядок такой: купил плату, прошил, увидел чёрный экран, полез искать ошибку. Эмулятор позволяет увидеть ошибку до покупки.</p>\n<p>Esp32sim написан на Rust и распространяется под лицензией MIT. Он загружает ПЗУ чипа, настоящий загрузчик и вашу прошивку без изменений. Рисует экран, принимает касания, показывает светодиоды.</p>\n<h2>С Wokwi сравнивают напрасно</h2>\n<table><thead><tr><th>Задача</th><th>Wokwi</th><th>esp32sim</th></tr></thead><tbody><tr><td>Начать с нуля</td><td>проще, есть детали и провода</td><td>нужен готовый файл прошивки</td></tr><tr><td>Готовые платы с экраном</td><td>выборочно</td><td>CYD, Waveshare, M5Stack</td></tr><tr><td>Зрелость</td><td>давно в работе</td><td>надёжнее всего ESP32-S3</td></tr></tbody></table>\n<h2>Сценарий на вечер</h2>\n<ol><li>Собрать проект как обычно</li><li>Открыть демо в браузере, выбрать чип и плату</li><li>Загрузить файл прошивки</li><li>Пройти все страницы интерфейса и перезапуск</li></ol>\n<h2>Где ему верить нельзя</h2>\n<p>Потребление тока, дальность радио, просадки питания, помехи на входах. Прошивка, идеальная в эмуляторе, может перезагружаться на столе из-за тонкого кабеля. Поддержка C3, C6, P4 и S31 пока черновая, об этом пишут сами авторы.</p>"
+  },
+  "pl": {
+   "title": "Emulator esp32sim: uruchom firmware ESP32 w przeglądarce, zanim kupisz płytkę",
+   "desc": "Otwarte narzędzie wykonuje prawdziwy plik firmware razem z ekranem i dotykiem. Co sprawdzisz bez sprzętu, a czego nie.",
+   "alt": "Panel i układ",
+   "html": "<p>Interfejs na ekranie 4 cale wygląda świetnie w głowie, gorzej na płytce. Emulator esp32sim pozwala sprawdzić to wcześniej: uruchamia niezmieniony plik firmware w karcie przeglądarki, z bootloaderem, ekranem i dotykiem.</p>\n<h2>Stan obsługi według autorów</h2>\n<ul><li>ESP32-S3: dojrzała</li><li>klasyczny ESP32 i C5: wczesna</li><li>C3, C6, P4 i S31: wersja robocza</li></ul>\n<h2>Do czego się przyda</h2>\n<p>Nauczyciel pokaże działanie programu całej klasie przy jednej płytce. Autor urządzenia sprawdzi, czy aktualizacja się uruchamia, zanim wyśle ją na dach lub do altanki. Kupujący porówna układ ekranu na CYD i na panelu Waveshare.</p>\n<h2>Czego nie wykryje</h2>\n<p>Spadku napięcia przy starcie Wi-Fi, zasięgu za ścianą, zakłóceń na wejściach i zużycia prądu. Do tego potrzebna jest prawdziwa płytka i zasilacz.</p>\n<p>Początkującym nadal wygodniej będzie w Wokwi, gdzie elementy łączy się przewodami na ekranie. Esp32sim zaczyna tam, gdzie masz już gotowy plik.</p>"
+  },
+  "de": {
+   "title": "esp32sim: ESP32-Firmware im Browser testen, ganz ohne Board",
+   "desc": "Der quelloffene Emulator startet unveränderte Firmware samt Display und Touch. Stand der Chips, sinnvolle Einsätze und klare Grenzen.",
+   "alt": "Panel und Chip",
+   "html": "<p>Wer Firmware für ein Display entwickelt, flasht an einem Abend schnell fünfzigmal. Mit esp32sim entfällt ein Teil davon. Das in Rust geschriebene Projekt führt ROM, Bootloader und Anwendung eines ESP32 aus, lokal oder im Browser, unter MIT-Lizenz.</p>\n<h2>Reifegrad</h2>\n<table><thead><tr><th>Chip</th><th>Angabe der Entwickler</th></tr></thead><tbody><tr><td>ESP32-S3</td><td>ausgereift</td></tr><tr><td>ESP32, ESP32-C5</td><td>früh</td></tr><tr><td>ESP32-C3, C6, P4, S31</td><td>Entwurf</td></tr></tbody></table>\n<p>Nachgebildet sind auch ganze Boards, etwa Waveshare Touch-LCD-4B, Cheap Yellow Display und M5Stack-Geräte.</p>\n<h2>Sinnvoll für</h2>\n<ul><li>automatische Starttests vor einem OTA-Update</li><li>Layoutprüfung auf verschiedenen Displaygrößen</li><li>Unterricht ohne Klassensatz</li></ul>\n<h2>Nicht geeignet für</h2>\n<p>Stromaufnahme, Funkreichweite, Spannungseinbrüche und analoge Störungen. Auch zeitkritische Abläufe sollten auf echter Hardware gemessen werden.</p>\n<p>Wokwi bleibt für Einsteiger bequemer, weil sich dort Bauteile verdrahten lassen. Esp32sim richtet sich an alle, die bereits eine fertige Firmware-Datei besitzen.</p>"
+  }
+ }
+}

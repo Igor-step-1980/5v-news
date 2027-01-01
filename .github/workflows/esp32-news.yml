@@ -19,3 +19,7 @@ jobs:
             curl -sS -m 120 -A "esp32-news-actions" "https://esp32.cloud/wp-json/esp32c/v1/news-pull?t=$(date +%s)$i" && echo && break
             sleep 60
           done
+      - name: Ask the site to install a new plugin version
+        run: curl -sS -m 60 -A "esp32-news-actions" "https://esp32.cloud/wp-json/esp32c/v1/update-check?t=$(date +%s)" || true
+      - name: Run WordPress cron
+        run: curl -sS -m 90 -A "esp32-news-actions" -o /dev/null -w "wp-cron HTTP %{http_code}\n" "https://esp32.cloud/wp-cron.php?doing_wp_cron" || true

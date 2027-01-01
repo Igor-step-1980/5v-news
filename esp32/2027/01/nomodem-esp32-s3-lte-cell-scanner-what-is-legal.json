@@ -1,0 +1,67 @@
+{
+ "slug": "nomodem-esp32-s3-lte-cell-scanner-what-is-legal",
+ "date": "2027-01-03",
+ "publish_at": "2027-01-03T09:00:00+02:00",
+ "image": "2027/01/nomodem-esp32-s3-lte-cell-scanner-what-is-legal.webp",
+ "cover": {
+  "kinds": [
+   "chip",
+   "tower"
+  ],
+  "label": "NoModem: LTE + ESP32-S3"
+ },
+ "products": [],
+ "guides": [
+  "no-signal",
+  "blackout-kit"
+ ],
+ "sources": [
+  {
+   "title": "NoModem",
+   "url": "https://github.com/jonathanmuller/nomodem",
+   "site": "GitHub"
+  },
+  {
+   "title": "NoModem: running a full LTE stack on an ESP32-S3",
+   "url": "https://www.rtl-sdr.com/nomodem-running-a-full-lte-stack-on-an-esp32-s3s-wi-fi-radio-with-no-modem-chip-or-sim-card/",
+   "site": "RTL-SDR Blog"
+  },
+  {
+   "title": "NoModem: how a $5 ESP32-S3 speaks LTE without a modem",
+   "url": "https://5gstore.com/blog/2026/12/22/nomodem-esp32-s3-lte-without-modem-chip-explained/",
+   "site": "5Gstore"
+  }
+ ],
+ "i18n": {
+  "en": {
+   "title": "4G on an ESP32-S3 without a modem: what NoModem really lets you do at home",
+   "desc": "The project turned a Wi-Fi chip into an LTE phone. For hobbyists only the cell scanner is usable, and it is interesting on its own.",
+   "alt": "Chip and cell tower",
+   "html": "<p>The headline sounds like a gift: mobile internet on a $5 board, no modem, no SIM card. Read one line further in the project description. Mobile frequencies belong to operators, and transmitting on them without permission is illegal almost everywhere and can disturb real phones.</p>\n<h2>What was actually done</h2>\n<p>Jonathan Muller made the Wi-Fi radio of the ESP32-S3 speak the LTE protocol. It was tested in a shielded laboratory, with the board connected to a test cell by cable. Transmission is switched off in every default build.</p>\n<h2>What is left for home</h2>\n<p>The receiver. The scanner firmware has no transmit code and lists the 4G and 5G cells it can hear. Any ESP32-S3 with 4 MB of flash and a USB cable is enough.</p>\n<ul><li>See which operators reach your house</li><li>Compare a window and a basement before choosing a place for a 4G router</li><li>Notice that a base station has gone silent during an outage</li></ul>\n<p>The chip hears only some bands, and its antenna is made for Wi-Fi. An empty list does not mean there is no coverage.</p>\n<p>If a device must be online, take a certified LTE module with a SIM card.</p>"
+  },
+  "uk": {
+   "title": "4G на ESP32-S3 без модема: чому це не замінить SIM-карту, але знадобиться в блекаут",
+   "desc": "Проєкт NoModem навчив Wi-Fi-чип розуміти LTE. Передавати ним заборонено, а от сканер покаже, які вишки ще живі.",
+   "alt": "Чип і вишка зв’язку",
+   "html": "<p>Після чергового відключення телефон показує одну риску, потім жодної. Вишка сіла чи просто перевантажена? Відповісти може плата за кілька доларів.</p>\n<p>NoModem відомий заголовком «LTE без модема». Автор Джонатан Мюллер справді змусив Wi-Fi-радіо ESP32-S3 працювати за протоколом LTE. Але робив це в екранованій лабораторії, з’єднавши плату з тестовою станцією кабелем.</p>\n<h2>Чому вдома так не можна</h2>\n<p>Частоти належать операторам. Передавати на них без дозволу заборонено, до того ж це заважає справжнім телефонам, зокрема екстреним дзвінкам. Тому в прошивках передавання вимкнене.</p>\n<h2>Що можна: слухати</h2>\n<p>Окрема прошивка-сканер узагалі не містить коду передавання. Вона показує стільники 4G і 5G, які чує плата.</p>\n<table><thead><tr><th>Запитання</th><th>Що дасть сканер</th></tr></thead><tbody><tr><td>Чи працює вишка без світла</td><td>стільник є в списку чи зник</td></tr><tr><td>Де ставити 4G-роутер</td><td>порівняння вікон і кімнат</td></tr><tr><td>Які оператори дістають до села</td><td>перелік мереж</td></tr></tbody></table>\n<h2>Обмеження</h2>\n<p>Антена розрахована на Wi-Fi, а частину діапазонів чип не приймає. Тож порожній список ще не означає, що зв’язку немає. Для пристрою, який має бути в мережі, беріть звичайний LTE-модуль із SIM-картою.</p>"
+  },
+  "ru": {
+   "title": "NoModem: ESP32-S3 заговорил по LTE. Что из этого пригодится дома",
+   "desc": "Громкий проект обещает 4G без модема и SIM. Передавать нельзя, зато сканер сот работает на любой плате ESP32-S3.",
+   "alt": "Чип и вышка связи",
+   "html": "<h2>Вопросы, которые задают чаще всего</h2>\n<p><strong>Правда ли, что модем больше не нужен?</strong> Нет. Связь получена в экранированной лаборатории, плата соединялась с тестовой станцией кабелем.</p>\n<p><strong>Можно ли подключиться к своему оператору?</strong> Нет. Передача на частотах операторов без разрешения незаконна почти везде и мешает настоящим телефонам. В готовых сборках она отключена.</p>\n<p><strong>Тогда зачем это всё?</strong> Ради приёмника. Прошивка-сканер не умеет передавать и показывает соты 4G и 5G вокруг.</p>\n<h2>Что понадобится</h2>\n<p>Любая плата ESP32-S3 с 4 МБ памяти, кабель USB и браузер.</p>\n<h2>Где это полезно</h2>\n<ul><li>Выбрать окно для 4G-роутера, не бегая с телефоном</li><li>Узнать, какая вышка отключилась вместе со светом</li><li>Понять, как вообще устроен LTE, на живом примере</li></ul>\n<h2>Чего не ждать</h2>\n<p>Антенна на плате настроена на Wi-Fi, а низкие частоты, на которых операторы покрывают сёла, чип не принимает. Сканер может молчать там, где телефон ловит уверенно.</p>\n<p>Автор проекта Джонатан Мюллер, код открыт под AGPL. Для устройства с мобильным интернетом по-прежнему нужен LTE-модуль и SIM-карта.</p>"
+  },
+  "pl": {
+   "title": "LTE na ESP32-S3 bez modemu: co z projektu NoModem wolno uruchomić w domu",
+   "desc": "Układ Wi-Fi połączył się z siecią LTE, ale tylko w laboratorium. Dla hobbystów zostaje legalny skaner stacji bazowych.",
+   "alt": "Układ i maszt",
+   "html": "<p>Projekt NoModem obiegł w grudniu serwisy techniczne. Jonathan Muller uruchomił protokół LTE na radiu Wi-Fi układu ESP32-S3, bez modemu i karty SIM. Testy odbyły się w ekranowanym laboratorium, a płytka była połączona z komórką testową kablem.</p>\n<h2>Granica prawna</h2>\n<p>Pasma komórkowe należą do operatorów. Nadawanie bez zgody jest niedozwolone i może zakłócać połączenia, także alarmowe. W domyślnych wersjach nadawanie jest wyłączone i tak powinno zostać.</p>\n<h2>Legalna część: skaner</h2>\n<p>Osobne oprogramowanie tylko nasłuchuje i nie zawiera kodu nadawania. Wyświetla komórki 4G i 5G w okolicy.</p>\n<ul><li>Wybór miejsca na router LTE w domku</li><li>Sprawdzenie, czy maszt działa po awarii prądu</li><li>Nauka budowy sieci na żywych danych</li></ul>\n<p>Antena płytki jest strojona pod Wi-Fi, a niskich pasm układ nie odbiera. Brak wyników nie oznacza więc braku zasięgu. Do urządzenia z internetem mobilnym nadal potrzebny jest certyfikowany moduł LTE.</p>"
+  },
+  "de": {
+   "title": "LTE ohne Modem auf dem ESP32-S3: NoModem zwischen Sensation und Funkrecht",
+   "desc": "Ein WLAN-Chip spricht LTE, allerdings nur im Labor. Erlaubt und nützlich ist der reine Empfang mit dem Zellenscanner.",
+   "alt": "Chip und Sendemast",
+   "html": "<p>Ein Fünf-Dollar-Chip bucht sich in ein LTE-Netz ein: Das gelang Jonathan Muller mit NoModem. Das WLAN-Funkteil des ESP32-S3 dient dabei als Software-Radio. Der Versuch lief in einem geschirmten Labor, verbunden per Kabel mit einer Testzelle.</p>\n<h2>Senden ist tabu</h2>\n<p>Mobilfunkfrequenzen sind an Netzbetreiber vergeben. Wer ohne Genehmigung sendet, verstößt gegen das Telekommunikationsrecht und kann fremde Gespräche stören. Das Projekt schaltet die Sendefunktion deshalb ab Werk ab.</p>\n<h2>Empfangen ist interessant genug</h2>\n<p>Der mitgelieferte Scanner enthält keinen Sendecode. Er listet 4G- und 5G-Zellen in Reichweite auf und läuft auf jedem ESP32-S3 mit 4 MB Flash.</p>\n<ol><li>Standort für einen LTE-Router vergleichen</li><li>Nach einem Stromausfall sehen, welche Zellen verschwunden sind</li><li>Den Aufbau des Netzes verstehen</li></ol>\n<p>Die niedrigen Frequenzen, mit denen ländliche Gebiete versorgt werden, liegen außerhalb des Empfangsbereichs. Ein leerer Scan sagt daher wenig über die Versorgung. Für mobile Geräte bleibt das zugelassene LTE-Modul der richtige Weg.</p>"
+  }
+ }
+}
