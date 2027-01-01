@@ -1,5 +1,5 @@
 {
- "version": "0.16.1",
- "file": "esp32-cloud-0.16.1.enc",
- "notes": "Кнопка «Check and update now» в настройках"
+ "version": "0.16.2",
+ "file": "esp32-cloud-0.16.2.enc",
+ "notes": "Корзина и заказ, меню в магазине, SEO магазина, страница 404"
 }
