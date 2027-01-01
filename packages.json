@@ -26,9 +26,9 @@
   "enc": "0ece4bddc238"
  },
  "fv-feeds": {
-  "version": "1.4.1",
-  "sha256": "9290e848b4ea179400a0a2f413985ddf91051de1fd061ae179827fa72f36ce5f",
-  "note": "Товари фіду з правкою назви, ціни й залишку просто на сторінці Prom і Rozetka",
+  "version": "1.4.2",
+  "sha256": "34b29c8a4a76614e4088ee929dea06bacfcfa8c7269d0d96a09f52f6b4eeaede",
+  "note": "Перемикач реклами Google для кожного товару; правка назви, ціни й залишку просто в таблицях",
   "enc": "0ece4bddc238"
  },
  "fv-storefront": {
