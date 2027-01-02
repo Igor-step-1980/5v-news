@@ -1,0 +1,43 @@
+{
+  "slug": "micropython-1-30-shcho-zlamayetsya",
+  "title": "MicroPython 1.30 вийшов 31 грудня: п’ять змін, через які старий скрипт може не запуститися",
+  "seo_title": "MicroPython 1.30: що змінилося для ESP32 і Pico | 5V",
+  "focus_kw": "MicroPython 1.30",
+  "meta_desc": "MicroPython 1.30 змінює asyncio, mpremote та роботу з пам’яттю. Розбираємо, що виправити у скриптах для ESP32 і Raspberry Pi Pico перед оновленням.",
+  "excerpt": "Нова версія MicroPython додає приймач RMT для ESP32 і вивід на HDMI для RP2350, але ламає частину старого коду. Показуємо, що перевірити до перепрошивання.",
+  "html": "<p>Плата працювала, ви оновили прошивку, і тепер у консолі <em>NameError: name 'machine' is not defined</em>. Саме так може виглядати знайомство з MicroPython 1.30.0, випущеним 31 грудня 2026 року. Список несумісних змін цього разу помітний, зате майже все виправляється за кілька хвилин, якщо знати, де шукати.</p>\n\n<h2>Що перевірити у своєму коді</h2>\n\n<h3>1. Pico: модулі треба імпортувати самому</h3>\n<p>На платах із RP2040 та RP2350 модулі <strong>machine</strong> і <strong>rp2</strong> раніше були доступні одразу після завантаження. Тепер ні. Якщо скрипт розраховував на це, додайте на початок <strong>import machine</strong> і, за потреби, <strong>import rp2</strong>. Більшість прикладів з інтернету ці рядки вже мають, тож постраждають насамперед короткі скрипти, набрані просто в консолі.</p>\n\n<h3>2. asyncio: без імен параметрів</h3>\n<p>Виклики на кшталт <strong>sleep(t=1)</strong> або <strong>read(n=10)</strong> більше не працюють. Пишіть <strong>sleep(1)</strong> і <strong>read(10)</strong>. Частина імен, що збігаються зі звичайним Python, лишилася: наприклад, <strong>wait_for(timeout=…)</strong>.</p>\n\n<h3>3. mpremote не перезавантажує плату</h3>\n<p>Утиліта mpremote раніше робила програмне скидання, коли під’єднувалася до плати для виконання команди. Тепер змінні й запущені об’єкти з попереднього сеансу лишаються в пам’яті, і тест може поводитися дивно. Стару поведінку повертає рядок <strong>auto_soft_reset = True</strong> у файлі config.py. У Linux він зазвичай лежить у ~/.config/mpremote/, у Windows — у теці mpremote всередині %LOCALAPPDATA%.</p>\n\n<h3>4. ESP32 з flash понад 16 МБ: спершу резервна копія</h3>\n<p>Це єдиний пункт, де можна втратити дані. Якщо на платі більше 16 МБ flash, а прошивка не має підтримки 32 МБ, наявна файлова система, що заходить за межу 16 МБ, не змонтується. Її доведеться створити заново, тобто стерти. Файли скопіюйте на комп’ютер <strong>до</strong> оновлення.</p>\n\n<h3>5. Збирач сміття більше не заглядає в буфери даних</h3>\n<p>Якщо ви зберігаєте вказівники всередині bytearray, array чи структур uctypes, такий буфер тепер треба позначити викликом <strong>micropython.buf_contains_ptrs()</strong>. Інакше об’єкт, на який ніхто більше не посилається, може зникнути з пам’яті. Звичайних скриптів із датчиками й реле це не стосується, а от саморобні драйвери з DMA варто переглянути. Ціна нововведення — близько 0,8 % купи, приблизно 1500 байтів із 200 КБ.</p>\n\n<h2>Заради чого оновлюватися</h2>\n<table>\n<thead><tr><th>Новинка</th><th>Де працює</th><th>Для чого</th></tr></thead>\n<tbody>\n<tr><td>esp32.RMTRX</td><td>ESP32</td><td>приймання серій імпульсів, зокрема для пультів і датчиків з імпульсним виходом</td></tr>\n<tr><td>rp2.HSTX</td><td>RP2350 (Pico 2)</td><td>швидкий вивід по лініях до 8 контактів, вистачає для DVI/HDMI-дисплея</td></tr>\n<tr><td>asyncio.Queue</td><td>загальна</td><td>черга між задачами: одна читає датчик, інша надсилає дані</td></tr>\n<tr><td>network.HaLow</td><td>окремі плати OpenMV</td><td>Wi-Fi HaLow через радіомодулі Morse Micro</td></tr>\n</tbody>\n</table>\n<p>Для більшості власників ESP32 найкориснішим буде саме RMTRX. Досі апаратний блок RMT у MicroPython лише передавав імпульси, а прийом доводилося робити через переривання, які на завантаженому процесорі пропускають фронти.</p>\n\n<h2>Погана новина для ESP8266</h2>\n<p>Порт для ESP8266 отримав офіційне попередження: його активно не підтримують, і він має відомі вразливості безпеки. Прошивка нікуди не зникла, NodeMCU і Wemos D1 mini працюватимуть далі. Але для нового пристрою, що постійно підключений до Wi-Fi, розумніше взяти ESP32-C3 або ESP32-S3. Старий датчик на ESP8266 краще тримати в окремій гостьовій мережі.</p>\n\n<div class=\"fvn-box\"><b>Порядок безпечного оновлення</b>\n<ol>\n<li>Скопіюйте всі файли з плати.</li>\n<li>Збережіть файл прошивки, на якій проєкт зараз працює.</li>\n<li>Оновіть запасну плату, а не ту, що керує котлом чи поливом.</li>\n<li>Запустіть код і виправте помилки імпорту та asyncio.</li>\n<li>Лише після цього перепрошивайте робочий пристрій.</li>\n</ol></div>\n\n<p>Якщо пристрій стоїть удома, стабільно працює і не потребує нових функцій, поспішати нікуди. Причина оновитися раніше — пристрій, доступний через мережу: у версії 1.30 оновлено й криптографічну бібліотеку mbedTLS.</p>",
+  "tags": [
+    "MicroPython",
+    "ESP32",
+    "Raspberry Pi Pico",
+    "ESP8266",
+    "програмування"
+  ],
+  "sources": [
+    {
+      "title": "MicroPython v1.30.0: release notes (дзеркало тегів)",
+      "url": "https://gitlab.rtems.org/contrib/micropython/-/tags",
+      "site": "RTEMS GitLab"
+    },
+    {
+      "title": "MicroPython remote control: mpremote",
+      "url": "https://docs.micropython.org/en/latest/reference/mpremote.html",
+      "site": "MicroPython Docs"
+    },
+    {
+      "title": "MicroPython 1.30.0: breaking changes, HaLow and RP2350 HSTX",
+      "url": "https://pinoutfeed.com/article/micropython-1-30-0-breaking-changes-halow-rp2350-hstx-december-2026",
+      "site": "PinoutFeed"
+    }
+  ],
+  "products": [
+    "ESP32",
+    "Raspberry Pi Pico",
+    "ESP32-C3",
+    "ESP32-S3"
+  ],
+  "image_prompt": "Top-down macro of two small microcontroller boards on a dark navy workbench mat, a glowing orange ribbon of light flowing from a laptop edge through a USB-C cable into the first board, the second board unplugged beside it, scattered jumper wires in blue and orange, soft rim light, no text, no logos, no people",
+  "image_alt": "Плата мікроконтролера поруч із вікном коду, у якому виділено рядок з помилкою",
+  "image": "news/2027/01/micropython-1-30-shcho-zlamayetsya.webp",
+  "status": "publish"
+}
