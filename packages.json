@@ -1,8 +1,8 @@
 {
  "fv-dovidnyk": {
-  "version": "0.5.4",
-  "sha256": "6f4501cef5ad4c69f62a7077e1c9d5e7c6f18aec17b1060a17dfd56fd9623fd2",
-  "note": "Ще 15 статей, тепер 42: коди пральних машин, котел від інвертора, BMS, Type-C, UART телевізора"
+  "version": "0.5.5",
+  "sha256": "b0a4a1e6833aaae143e7e4a8695ce170e55888fdb36257c612f80595e0e5c1e1",
+  "note": "Ще 15 статей, тепер 57: коди Toshiba, Bosch, Indesit, Deye, налаштування JK BMS, CH341A, DS18B20"
  },
  "fv-theme": {
   "version": "0.4.0",
